@@ -1,0 +1,23 @@
+{
+  "name": "id-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "China Code Kit：支持 123 类中国常用号码识别、解读与规则化生成的纯静态网站",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "node --test",
+    "check": "npm run typecheck && npm run build && npm test",
+    "data:import": "node scripts/import-data.mjs",
+    "data:courts": "node scripts/import-court-codes.mjs",
+    "data:telephone": "node scripts/import-telephone-data.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.9",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

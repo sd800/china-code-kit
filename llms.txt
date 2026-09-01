@@ -1,0 +1,313 @@
+# China Code Kit
+
+> 中国各类号码本地解读/生成工具，提供 123 类中国常用号码的浏览器本地识别、字段解读、规则校验与编码生成。
+
+本网站是纯静态简体中文工具。输入、识别、解读和生成均在浏览器本地完成，不上传、不存储，也不提供官方真伪核验。生成结果只表示公开编码规则和校验关系自洽，不代表号码已获主管机关签发、登记或分配。
+
+目录按 17 个业务分类组织，与首页展示分组分别维护。每个业务分类使用固定路由字母，号码类型编号永久保留。
+
+生成器的规范地址为 `/encode/{永久编号}/`，专属解析页为 `/read/{同一永久编号}/`。两者均为包含独立标题、编码规则和结构化数据的静态网页，并可通过本地文件地址打开。解析页只解析当前类型，主页提供多类型自动识别；`index.html` 仅为静态托管实现细节，不属于规范 URL。
+中文电码的解析和生成合并在 `/read/a7/`，支持汉字与四位数字电码的双向转换，不另设生成页。
+
+## 站点入口
+
+- [主页](https://id.songming.org/): 自动识别、解读入口与全部号码类型目录。
+- [站点地图](https://id.songming.org/sitemap.xml): 主页及全部生成、解析页的规范 URL。
+- [项目说明](https://id.songming.org/README.md): 功能范围、隐私设计、部署方式与使用限制。
+- [编码规则与参考资料](https://id.songming.org/assets/REFERENCES.md): 项目采用的公开规范与资料来源。
+
+## 身份证件
+
+- [居民身份证](https://id.songming.org/encode/a1/): 编码规则说明与浏览器本地生成。
+- [居民身份证 公民身份号码 解析](https://id.songming.org/read/a1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [港澳居民居住证](https://id.songming.org/encode/a2/): 编码规则说明与浏览器本地生成。
+- [港澳居民居住证 公民身份号码 解析](https://id.songming.org/read/a2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [台湾居民居住证](https://id.songming.org/encode/a3/): 编码规则说明与浏览器本地生成。
+- [台湾居民居住证 公民身份号码 解析](https://id.songming.org/read/a3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [外国人永久居留身份证](https://id.songming.org/encode/a5/): 编码规则说明与浏览器本地生成。
+- [外国人永久居留身份证 证件号码 解析](https://id.songming.org/read/a5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [机动车驾驶证档案编号](https://id.songming.org/encode/a6/): 编码规则说明与浏览器本地生成。
+- [机动车驾驶证 档案编号 解析](https://id.songming.org/read/a6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中文电码 解析/生成](https://id.songming.org/read/a7/): 汉字与电码双向转换、逐字对应及复制；采用中国内地电码表。
+
+## 教育
+
+- [学位证书编号](https://id.songming.org/encode/b1/): 编码规则说明与浏览器本地生成。
+- [学位证书编号 解析](https://id.songming.org/read/b1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [高等教育学历证书编号](https://id.songming.org/encode/b2/): 编码规则说明与浏览器本地生成。
+- [高等教育学历证书编号 解析](https://id.songming.org/read/b2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [普通高等学校本科专业代码](https://id.songming.org/encode/b3/): 编码规则说明与浏览器本地生成。
+- [普通高等学校本科专业代码 解析](https://id.songming.org/read/b3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [职业教育专业代码](https://id.songming.org/encode/b5/): 编码规则说明与浏览器本地生成。
+- [职业教育专业代码 解析](https://id.songming.org/read/b5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [研究生教育学科专业代码](https://id.songming.org/encode/b6/): 编码规则说明与浏览器本地生成。
+- [研究生教育学科专业代码 解析](https://id.songming.org/read/b6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中小学生学籍号](https://id.songming.org/encode/b7/): 编码规则说明与浏览器本地生成。
+- [中小学生学籍号 解析](https://id.songming.org/read/b7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [教师资格证书号码](https://id.songming.org/encode/b8/): 编码规则说明与浏览器本地生成。
+- [教师资格证书号码 解析](https://id.songming.org/read/b8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [学校（机构）标识码](https://id.songming.org/encode/b9/): 编码规则说明与浏览器本地生成。
+- [学校（机构）标识码 解析](https://id.songming.org/read/b9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [学校（机构）人员基础信息代码](https://id.songming.org/encode/b10/): 编码规则说明与浏览器本地生成。
+- [学校（机构）人员基础信息代码 解析](https://id.songming.org/read/b10/): 当前类型的本地字段解析、编码校验与规则说明。
+- [普通话水平测试等级证书编号](https://id.songming.org/encode/b11/): 编码规则说明与浏览器本地生成。
+- [普通话水平测试等级证书编号 解析](https://id.songming.org/read/b11/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 新闻出版
+
+- [中国标准书号](https://id.songming.org/encode/c1/): 编码规则说明与浏览器本地生成。
+- [中国标准书号 解析](https://id.songming.org/read/c1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [国际标准书号](https://id.songming.org/encode/c2/): 编码规则说明与浏览器本地生成。
+- [国际标准书号 解析](https://id.songming.org/read/c2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [国内统一连续出版物号](https://id.songming.org/encode/c3/): 编码规则说明与浏览器本地生成。
+- [国内统一连续出版物号 解析](https://id.songming.org/read/c3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [国际标准连续出版物号](https://id.songming.org/encode/c5/): 编码规则说明与浏览器本地生成。
+- [国际标准连续出版物号 解析](https://id.songming.org/read/c5/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 广播电影电视
+
+- [电影剧本（梗概）备案立项号](https://id.songming.org/encode/d1/): 编码规则说明与浏览器本地生成。
+- [电影剧本（梗概）备案立项号 解析](https://id.songming.org/read/d1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中外合作摄制电影片备案立项号](https://id.songming.org/encode/d2/): 编码规则说明与浏览器本地生成。
+- [中外合作摄制电影片备案立项号 解析](https://id.songming.org/read/d2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [电影公映许可证公映号](https://id.songming.org/encode/d3/): 编码规则说明与浏览器本地生成。
+- [电影公映许可证公映号 解析](https://id.songming.org/read/d3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [电影发行经营许可证证号](https://id.songming.org/encode/d5/): 编码规则说明与浏览器本地生成。
+- [电影发行经营许可证证号 解析](https://id.songming.org/read/d5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [影片排次号](https://id.songming.org/encode/d6/): 编码规则说明与浏览器本地生成。
+- [影片排次号 解析](https://id.songming.org/read/d6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中外合作摄制电影片许可证号](https://id.songming.org/encode/d7/): 编码规则说明与浏览器本地生成。
+- [中外合作摄制电影片许可证号 解析](https://id.songming.org/read/d7/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 市场
+
+- [统一社会信用代码](https://id.songming.org/encode/e1/): 编码规则说明与浏览器本地生成。
+- [统一社会信用代码 解析](https://id.songming.org/read/e1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [组织机构代码](https://id.songming.org/encode/e2/): 编码规则说明与浏览器本地生成。
+- [组织机构代码 解析](https://id.songming.org/read/e2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [固定资产投资项目代码](https://id.songming.org/encode/e3/): 编码规则说明与浏览器本地生成。
+- [固定资产投资项目代码 解析](https://id.songming.org/read/e3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [食品生产许可证编号](https://id.songming.org/encode/e5/): 编码规则说明与浏览器本地生成。
+- [食品生产许可证编号 解析](https://id.songming.org/read/e5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [食品经营许可证编号](https://id.songming.org/encode/e6/): 编码规则说明与浏览器本地生成。
+- [食品经营许可证编号 解析](https://id.songming.org/read/e6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [仅销售预包装食品备案编号](https://id.songming.org/encode/e7/): 编码规则说明与浏览器本地生成。
+- [仅销售预包装食品备案编号 解析](https://id.songming.org/read/e7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [工业产品生产许可证编号](https://id.songming.org/encode/e8/): 编码规则说明与浏览器本地生成。
+- [工业产品生产许可证编号 解析](https://id.songming.org/read/e8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [特种设备代码](https://id.songming.org/encode/e9/): 编码规则说明与浏览器本地生成。
+- [特种设备代码 解析](https://id.songming.org/read/e9/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 商务
+
+- [专利文献号](https://id.songming.org/encode/f1/): 编码规则说明与浏览器本地生成。
+- [专利文献号 解析](https://id.songming.org/read/f1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [进口许可证号](https://id.songming.org/encode/f2/): 编码规则说明与浏览器本地生成。
+- [进口许可证号 解析](https://id.songming.org/read/f2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [出口许可证号](https://id.songming.org/encode/f3/): 编码规则说明与浏览器本地生成。
+- [出口许可证号 解析](https://id.songming.org/read/f3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [对外劳务合作经营资格证书编号](https://id.songming.org/encode/f5/): 编码规则说明与浏览器本地生成。
+- [对外劳务合作经营资格证书编号 解析](https://id.songming.org/read/f5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [企业境外投资证书编号](https://id.songming.org/encode/f6/): 编码规则说明与浏览器本地生成。
+- [企业境外投资证书编号 解析](https://id.songming.org/read/f6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [企业境外机构证书编号](https://id.songming.org/encode/f7/): 编码规则说明与浏览器本地生成。
+- [企业境外机构证书编号 解析](https://id.songming.org/read/f7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [进出口货物报关单海关编号](https://id.songming.org/encode/f8/): 编码规则说明与浏览器本地生成。
+- [进出口货物报关单海关编号 解析](https://id.songming.org/read/f8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [进出口货物报关单预录入编号](https://id.songming.org/encode/f9/): 编码规则说明与浏览器本地生成。
+- [进出口货物报关单预录入编号 解析](https://id.songming.org/read/f9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [商标注册号](https://id.songming.org/encode/f10/): 编码规则说明与浏览器本地生成。
+- [商标注册号 解析](https://id.songming.org/read/f10/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 人力资源和社会保障
+
+- [外国人社会保障号码](https://id.songming.org/encode/g1/): 编码规则说明与浏览器本地生成。
+- [外国人社会保障号码 解析](https://id.songming.org/read/g1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [职业技能等级证书编码](https://id.songming.org/encode/g2/): 编码规则说明与浏览器本地生成。
+- [职业技能等级证书编码 解析](https://id.songming.org/read/g2/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 文化和旅游
+
+- [旅行社业务经营许可证编号](https://id.songming.org/encode/h1/): 编码规则说明与浏览器本地生成。
+- [旅行社业务经营许可证编号 解析](https://id.songming.org/read/h1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [旅行社分社备案登记证明编号](https://id.songming.org/encode/h2/): 编码规则说明与浏览器本地生成。
+- [旅行社分社备案登记证明编号 解析](https://id.songming.org/read/h2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [旅行社服务网点备案登记证明编号](https://id.songming.org/encode/h3/): 编码规则说明与浏览器本地生成。
+- [旅行社服务网点备案登记证明编号 解析](https://id.songming.org/read/h3/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 工业和信息化
+
+- [电话号码](https://id.songming.org/encode/j1/): 编码规则说明与浏览器本地生成。
+- [电话号码 解析](https://id.songming.org/read/j1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [无线电发射设备型号核准代码](https://id.songming.org/encode/j2/): 编码规则说明与浏览器本地生成。
+- [无线电发射设备型号核准代码 解析](https://id.songming.org/read/j2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [进网许可标志数字编码](https://id.songming.org/encode/j3/): 编码规则说明与浏览器本地生成。
+- [进网许可标志数字编码 解析](https://id.songming.org/read/j3/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 交通
+
+- [机动车号牌号码](https://id.songming.org/encode/k1/): 编码规则说明与浏览器本地生成。
+- [机动车号牌号码 解析](https://id.songming.org/read/k1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [汽车识别代号（VIN）](https://id.songming.org/encode/k2/): 编码规则说明与浏览器本地生成。
+- [汽车识别代号（VIN） 解析](https://id.songming.org/read/k2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [船舶识别号](https://id.songming.org/encode/k3/): 编码规则说明与浏览器本地生成。
+- [船舶识别号 解析](https://id.songming.org/read/k3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [道路运输证号](https://id.songming.org/encode/k5/): 编码规则说明与浏览器本地生成。
+- [道路运输证号 解析](https://id.songming.org/read/k5/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 财政与金融
+
+- [金融机构编码](https://id.songming.org/encode/m1/): 编码规则说明与浏览器本地生成。
+- [金融机构编码 解析](https://id.songming.org/read/m1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [代理记账许可证书编号](https://id.songming.org/encode/m2/): 编码规则说明与浏览器本地生成。
+- [代理记账许可证书编号 解析](https://id.songming.org/read/m2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [财政电子票据编码](https://id.songming.org/encode/m3/): 编码规则说明与浏览器本地生成。
+- [财政电子票据编码 解析](https://id.songming.org/read/m3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [假币收缴凭证编号](https://id.songming.org/encode/m5/): 编码规则说明与浏览器本地生成。
+- [假币收缴凭证编号 解析](https://id.songming.org/read/m5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [假人民币没收收据编号](https://id.songming.org/encode/m6/): 编码规则说明与浏览器本地生成。
+- [假人民币没收收据编号 解析](https://id.songming.org/read/m6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [货币真伪鉴定申请书编号](https://id.songming.org/encode/m7/): 编码规则说明与浏览器本地生成。
+- [货币真伪鉴定申请书编号 解析](https://id.songming.org/read/m7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [货币真伪鉴定书编号](https://id.songming.org/encode/m8/): 编码规则说明与浏览器本地生成。
+- [货币真伪鉴定书编号 解析](https://id.songming.org/read/m8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [数字化电子发票号码](https://id.songming.org/encode/m9/): 编码规则说明与浏览器本地生成。
+- [数字化电子发票号码 解析](https://id.songming.org/read/m9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [发票代码](https://id.songming.org/encode/m10/): 编码规则说明与浏览器本地生成。
+- [发票代码 解析](https://id.songming.org/read/m10/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 司法
+
+- [人民法院案件案号](https://id.songming.org/encode/q1/): 编码规则说明与浏览器本地生成。
+- [人民法院案件案号 解析](https://id.songming.org/read/q1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [公证书编号](https://id.songming.org/encode/q2/): 编码规则说明与浏览器本地生成。
+- [公证书编号 解析](https://id.songming.org/read/q2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [法律职业资格证书编号](https://id.songming.org/encode/q3/): 编码规则说明与浏览器本地生成。
+- [法律职业资格证书编号 解析](https://id.songming.org/read/q3/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 国土
+
+- [行政区划代码](https://id.songming.org/encode/r1/): 编码规则说明与浏览器本地生成。
+- [行政区划代码 解析](https://id.songming.org/read/r1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [不动产单元代码](https://id.songming.org/encode/r2/): 编码规则说明与浏览器本地生成。
+- [不动产单元代码 解析](https://id.songming.org/read/r2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [自然资源登记单元代码](https://id.songming.org/encode/r3/): 编码规则说明与浏览器本地生成。
+- [自然资源登记单元代码 解析](https://id.songming.org/read/r3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [勘查许可证证号](https://id.songming.org/encode/r5/): 编码规则说明与浏览器本地生成。
+- [勘查许可证证号 解析](https://id.songming.org/read/r5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [采矿许可证证号](https://id.songming.org/encode/r6/): 编码规则说明与浏览器本地生成。
+- [采矿许可证证号 解析](https://id.songming.org/read/r6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [排污单位代码](https://id.songming.org/encode/r7/): 编码规则说明与浏览器本地生成。
+- [排污单位代码 解析](https://id.songming.org/read/r7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [固定污染源代码](https://id.songming.org/encode/r8/): 编码规则说明与浏览器本地生成。
+- [固定污染源代码 解析](https://id.songming.org/read/r8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [生产设施代码](https://id.songming.org/encode/r9/): 编码规则说明与浏览器本地生成。
+- [生产设施代码 解析](https://id.songming.org/read/r9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [污染治理设施代码](https://id.songming.org/encode/r10/): 编码规则说明与浏览器本地生成。
+- [污染治理设施代码 解析](https://id.songming.org/read/r10/): 当前类型的本地字段解析、编码校验与规则说明。
+- [排放口代码](https://id.songming.org/encode/r11/): 编码规则说明与浏览器本地生成。
+- [排放口代码 解析](https://id.songming.org/read/r11/): 当前类型的本地字段解析、编码校验与规则说明。
+- [排污许可证编码](https://id.songming.org/encode/r12/): 编码规则说明与浏览器本地生成。
+- [排污许可证编码 解析](https://id.songming.org/read/r12/): 当前类型的本地字段解析、编码校验与规则说明。
+- [放射源编码](https://id.songming.org/encode/r13/): 编码规则说明与浏览器本地生成。
+- [放射源编码 解析](https://id.songming.org/read/r13/): 当前类型的本地字段解析、编码校验与规则说明。
+- [取水许可证编号](https://id.songming.org/encode/r15/): 编码规则说明与浏览器本地生成。
+- [取水许可证编号 解析](https://id.songming.org/read/r15/): 当前类型的本地字段解析、编码校验与规则说明。
+- [河道采砂许可证编号](https://id.songming.org/encode/r16/): 编码规则说明与浏览器本地生成。
+- [河道采砂许可证编号 解析](https://id.songming.org/read/r16/): 当前类型的本地字段解析、编码校验与规则说明。
+- [监理工程师（水利工程）注册证书编号](https://id.songming.org/encode/r17/): 编码规则说明与浏览器本地生成。
+- [监理工程师（水利工程）注册证书编号 解析](https://id.songming.org/read/r17/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 建设
+
+- [建筑工程施工许可证编号](https://id.songming.org/encode/s1/): 编码规则说明与浏览器本地生成。
+- [建筑工程施工许可证编号 解析](https://id.songming.org/read/s1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [一级建造师注册编号](https://id.songming.org/encode/s2/): 编码规则说明与浏览器本地生成。
+- [一级建造师注册编号 解析](https://id.songming.org/read/s2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [勘察设计注册工程师注册执业证书证书编号](https://id.songming.org/encode/s3/): 编码规则说明与浏览器本地生成。
+- [勘察设计注册工程师注册执业证书证书编号 解析](https://id.songming.org/read/s3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [建筑施工企业安全生产许可证编号](https://id.songming.org/encode/s5/): 编码规则说明与浏览器本地生成。
+- [建筑施工企业安全生产许可证编号 解析](https://id.songming.org/read/s5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [建筑施工特种作业操作资格证书编号](https://id.songming.org/encode/s6/): 编码规则说明与浏览器本地生成。
+- [建筑施工特种作业操作资格证书编号 解析](https://id.songming.org/read/s6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [建筑施工企业主要负责人、项目负责人和专职安全生产管理人员安全生产考核合格证书编号](https://id.songming.org/encode/s7/): 编码规则说明与浏览器本地生成。
+- [建筑施工企业主要负责人、项目负责人和专职安全生产管理人员安全生产考核合格证书编号 解析](https://id.songming.org/read/s7/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 农业
+
+- [农作物种子生产经营许可证编号](https://id.songming.org/encode/t1/): 编码规则说明与浏览器本地生成。
+- [农作物种子生产经营许可证编号 解析](https://id.songming.org/read/t1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [农药生产许可证编号](https://id.songming.org/encode/t2/): 编码规则说明与浏览器本地生成。
+- [农药生产许可证编号 解析](https://id.songming.org/read/t2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [农药经营许可证编号](https://id.songming.org/encode/t3/): 编码规则说明与浏览器本地生成。
+- [农药经营许可证编号 解析](https://id.songming.org/read/t3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [兽药产品批准文号](https://id.songming.org/encode/t5/): 编码规则说明与浏览器本地生成。
+- [兽药产品批准文号 解析](https://id.songming.org/read/t5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [拖拉机和联合收割机驾驶证档案编号](https://id.songming.org/encode/t6/): 编码规则说明与浏览器本地生成。
+- [拖拉机和联合收割机驾驶证档案编号 解析](https://id.songming.org/read/t6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [有机产品认证证书编号](https://id.songming.org/encode/t7/): 编码规则说明与浏览器本地生成。
+- [有机产品认证证书编号 解析](https://id.songming.org/read/t7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [有机产品认证标志编码](https://id.songming.org/encode/t8/): 编码规则说明与浏览器本地生成。
+- [有机产品认证标志编码 解析](https://id.songming.org/read/t8/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 卫生
+
+- [卫生机构（组织）代码](https://id.songming.org/encode/u1/): 编码规则说明与浏览器本地生成。
+- [卫生机构（组织）代码 解析](https://id.songming.org/read/u1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [医师资格证书编码](https://id.songming.org/encode/u2/): 编码规则说明与浏览器本地生成。
+- [医师资格证书编码 解析](https://id.songming.org/read/u2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [医师执业证书编码](https://id.songming.org/encode/u3/): 编码规则说明与浏览器本地生成。
+- [医师执业证书编码 解析](https://id.songming.org/read/u3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [护士执业证书编号](https://id.songming.org/encode/u5/): 编码规则说明与浏览器本地生成。
+- [护士执业证书编号 解析](https://id.songming.org/read/u5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [消毒产品生产企业卫生许可证编号](https://id.songming.org/encode/u6/): 编码规则说明与浏览器本地生成。
+- [消毒产品生产企业卫生许可证编号 解析](https://id.songming.org/read/u6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [涉及饮用水卫生安全产品卫生许可批件批准文号](https://id.songming.org/encode/u7/): 编码规则说明与浏览器本地生成。
+- [涉及饮用水卫生安全产品卫生许可批件批准文号 解析](https://id.songming.org/read/u7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [药品批准文号](https://id.songming.org/encode/u8/): 编码规则说明与浏览器本地生成。
+- [药品批准文号 解析](https://id.songming.org/read/u8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [医疗器械注册证编号](https://id.songming.org/encode/u9/): 编码规则说明与浏览器本地生成。
+- [医疗器械注册证编号 解析](https://id.songming.org/read/u9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [第一类医疗器械备案编号](https://id.songming.org/encode/u10/): 编码规则说明与浏览器本地生成。
+- [第一类医疗器械备案编号 解析](https://id.songming.org/read/u10/): 当前类型的本地字段解析、编码校验与规则说明。
+- [医疗器械生产许可证编号](https://id.songming.org/encode/u11/): 编码规则说明与浏览器本地生成。
+- [医疗器械生产许可证编号 解析](https://id.songming.org/read/u11/): 当前类型的本地字段解析、编码校验与规则说明。
+- [第一类医疗器械生产备案编号](https://id.songming.org/encode/u12/): 编码规则说明与浏览器本地生成。
+- [第一类医疗器械生产备案编号 解析](https://id.songming.org/read/u12/): 当前类型的本地字段解析、编码校验与规则说明。
+- [化妆品生产许可证编号](https://id.songming.org/encode/u13/): 编码规则说明与浏览器本地生成。
+- [化妆品生产许可证编号 解析](https://id.songming.org/read/u13/): 当前类型的本地字段解析、编码校验与规则说明。
+
+## 应急管理
+
+- [安全生产许可证编号](https://id.songming.org/encode/w1/): 编码规则说明与浏览器本地生成。
+- [安全生产许可证编号 解析](https://id.songming.org/read/w1/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中级注册安全工程师注册证书证书编号](https://id.songming.org/encode/w2/): 编码规则说明与浏览器本地生成。
+- [中级注册安全工程师注册证书证书编号 解析](https://id.songming.org/read/w2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [特种作业操作证档案编码](https://id.songming.org/encode/w3/): 编码规则说明与浏览器本地生成。
+- [特种作业操作证档案编码 解析](https://id.songming.org/read/w3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [安全生产知识和管理能力考核合格证档案编码](https://id.songming.org/encode/w5/): 编码规则说明与浏览器本地生成。
+- [安全生产知识和管理能力考核合格证档案编码 解析](https://id.songming.org/read/w5/): 当前类型的本地字段解析、编码校验与规则说明。
+- [危险化学品经营许可证编号](https://id.songming.org/encode/w6/): 编码规则说明与浏览器本地生成。
+- [危险化学品经营许可证编号 解析](https://id.songming.org/read/w6/): 当前类型的本地字段解析、编码校验与规则说明。
+- [危险化学品安全使用许可证证书编号](https://id.songming.org/encode/w7/): 编码规则说明与浏览器本地生成。
+- [危险化学品安全使用许可证证书编号 解析](https://id.songming.org/read/w7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [危险化学品登记证编号](https://id.songming.org/encode/w8/): 编码规则说明与浏览器本地生成。
+- [危险化学品登记证编号 解析](https://id.songming.org/read/w8/): 当前类型的本地字段解析、编码校验与规则说明。
+- [烟花爆竹经营（批发）许可证编号](https://id.songming.org/encode/w9/): 编码规则说明与浏览器本地生成。
+- [烟花爆竹经营（批发）许可证编号 解析](https://id.songming.org/read/w9/): 当前类型的本地字段解析、编码校验与规则说明。
+- [烟花爆竹经营（零售）许可证编号](https://id.songming.org/encode/w10/): 编码规则说明与浏览器本地生成。
+- [烟花爆竹经营（零售）许可证编号 解析](https://id.songming.org/read/w10/): 当前类型的本地字段解析、编码校验与规则说明。
+- [非药品类易制毒化学品生产许可证编号](https://id.songming.org/encode/w11/): 编码规则说明与浏览器本地生成。
+- [非药品类易制毒化学品生产许可证编号 解析](https://id.songming.org/read/w11/): 当前类型的本地字段解析、编码校验与规则说明。
+- [非药品类易制毒化学品经营许可证编号](https://id.songming.org/encode/w12/): 编码规则说明与浏览器本地生成。
+- [非药品类易制毒化学品经营许可证编号 解析](https://id.songming.org/read/w12/): 当前类型的本地字段解析、编码校验与规则说明。
+- [非药品类易制毒化学品生产备案证明编号](https://id.songming.org/encode/w13/): 编码规则说明与浏览器本地生成。
+- [非药品类易制毒化学品生产备案证明编号 解析](https://id.songming.org/read/w13/): 当前类型的本地字段解析、编码校验与规则说明。
+- [非药品类易制毒化学品经营备案证明编号](https://id.songming.org/encode/w15/): 编码规则说明与浏览器本地生成。
+- [非药品类易制毒化学品经营备案证明编号 解析](https://id.songming.org/read/w15/): 当前类型的本地字段解析、编码校验与规则说明。
+- [安全评价机构资质证书证书编号](https://id.songming.org/encode/w16/): 编码规则说明与浏览器本地生成。
+- [安全评价机构资质证书证书编号 解析](https://id.songming.org/read/w16/): 当前类型的本地字段解析、编码校验与规则说明。
+- [安全生产检测检验机构资质证书编号](https://id.songming.org/encode/w17/): 编码规则说明与浏览器本地生成。
+- [安全生产检测检验机构资质证书编号 解析](https://id.songming.org/read/w17/): 当前类型的本地字段解析、编码校验与规则说明。
+- [注册消防工程师注册证书注册号](https://id.songming.org/encode/w18/): 编码规则说明与浏览器本地生成。
+- [注册消防工程师注册证书注册号 解析](https://id.songming.org/read/w18/): 当前类型的本地字段解析、编码校验与规则说明。

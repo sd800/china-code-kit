@@ -1,0 +1,27 @@
+{
+  "id": "../",
+  "name": "中国各类号码本地解读/生成工具 China Code Kit",
+  "short_name": "China Code Kit",
+  "description": "China Code Kit 在浏览器本地识别、解读和规则化生成中国常用证件与业务号码，不上传、不存储。",
+  "lang": "zh-CN",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c12",
+  "theme_color": "#4285F4",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* 独立生成页的布局；基础站点样式与字段样式由构建复用已有源文件。 */
+:root {
+  --ink: #e3eaf5;
+  --panel: #080c12;
+  --accent: #4285f4;
+  --accent-dark: #3367d6;
+  --invalid: #ff948e;
+  --generator-panel-padding: 0px;
+}
+h1, h2, h3, p { margin-top: 0; }
+button, select, textarea { font: inherit; letter-spacing: inherit; }
+button, select { color-scheme: dark; }
+.generator-navigation {
+  position: sticky; top: 0; z-index: 5; min-height: 40px;
+  padding: 0; border: 0; border-radius: 0;
+  background: #080c12; box-shadow: 0 8px 12px #080c12;
+  font-size: 13px; gap: 0;
+}
+.generator-navigation > a { padding: 0; font-size: inherit; font-weight: 400; min-height: 40px; }
+.generator-navigation .generator-sticky-title { font-size: inherit; font-weight: 500; }
+.encode-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, .85fr); align-items: start; gap: 28px; }
+.generator-workspace, .encode-rules { min-width: 0; }
+.generator-workspace .generator-page { padding: 0; gap: 20px; }
+.generator-loading { min-height: 180px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #101722; }
+.generator-loading p { color: var(--muted); font-size: 14px; }
+.generator-form { padding: 20px; background: #101722; border-radius: 18px; }
+.generator-form.generator-form-button-only { padding: 0; border: 0; background: transparent; }
+.generator-form-heading h3, .generator-result-heading h3 { font-size: 15px; }
+.generator-form-heading p { font-size: 13px; }
+.generator-field-label, .generator-institution-row > label { font-size: 13px; }
+.generator-field input, .generator-field select { font-size: 14px; }
+.generator-field select option { background: #101722; }
+.generator-output-list code { font-size: 15px; }
+.generator-submit { min-height: 48px; font-size: 14px; }
+.generator-copy, .generator-regenerate { min-height: 40px; font-size: 12px; }
+.encode-rules { padding: 8px; }
+.encode-rules h2 { font-size: 15px; font-weight: 700; margin: 0 0 9px; }
+.encode-rules p { font-size: 14px; line-height: 1.7; color: #b2bfd1; margin: 0 0 12px; overflow-wrap: anywhere; }
+.encode-privacy { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.encode-rules .generator-notice { margin-top: 20px; font-size: 12px; }
+.generator-workspace.startup-error-panel { display: block; }
+.generator-option-retry { grid-column: 1 / -1; padding: 8px 0; border: 0; background: transparent; color: #e8ba70; text-align: left; cursor: pointer; }
+.generator-startup-status:not(.visually-hidden) { margin: 12px 0 0; font-size: 13px; color: #e8ba70; }
+.generator-workspace .startup-error { margin: 0; width: 100%; }
+@media (max-width: 720px) {
+  .encode-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .generator-sticky-title { margin-inline: 12px 8px; }
+  .generator-form { padding: 16px; border-radius: 14px; }
+  .generator-field { grid-template-columns: minmax(0, 1fr); }
+  .generator-option-retry { grid-column: 1; }
+  .generator-field input, .generator-field select { font-size: 16px; }
+  .generator-field-label, .generator-institution-row > label { font-size: 13px; }
+  .generator-copy, .generator-regenerate { min-height: 44px; }
+}
+@media (pointer: coarse) {
+  .generator-submit, .generator-copy, .generator-regenerate { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN" data-reader-type="vin">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="../../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4285F4" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: 'sha256-IICcqbl9yGe0Kx3JhTwjQFjZs/7gVBz2p823aEckcDw='; style-src 'self' file: 'sha256-APqBmSCuJCVSHAc4bC41vFfXXIFmkEUqOjcNWPpyhB8='; img-src 'self' file:; connect-src 'self'; worker-src 'self'; manifest-src 'self' file:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>汽车识别代号（VIN） 解析 · China Code Kit</title>
+    <meta name="description" content="汽车识别代号（VIN） 解析工具：在浏览器本地解析号码字段、查看编码规则及可核验的校验结果。无需区分英文大小写，输入不上传、不存储。" />
+    <link rel="canonical" href="https://id.songming.org/read/k2/" />
+    <link rel="describedby" href="https://id.songming.org/llms.txt" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="application-name" content="China Code Kit" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="China Code Kit" />
+    <meta property="og:url" content="https://id.songming.org/read/k2/" />
+    <meta property="og:title" content="汽车识别代号（VIN） 解析 · China Code Kit" />
+    <meta property="og:description" content="汽车识别代号（VIN） 解析工具：在浏览器本地解析号码字段、查看编码规则及可核验的校验结果。无需区分英文大小写，输入不上传、不存储。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="汽车识别代号（VIN） 解析 · China Code Kit" />
+    <meta name="twitter:description" content="汽车识别代号（VIN） 解析工具：在浏览器本地解析号码字段、查看编码规则及可核验的校验结果。无需区分英文大小写，输入不上传、不存储。" />
+    <link rel="icon" href="./assets/icons/favicon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+    <style id="read-styles">:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;color:#e3eaf5;background:#080c12;font-synthesis:none;scrollbar-gutter:stable both-edges;--blue: #4285f4;--accent-soft: #91b6ff;--muted: #a0afc3;--line: #243044;--warning: #e5b75f;--invalid: #ff948e}*{box-sizing:border-box}body{margin:0;font-size:15px;line-height:1.7;letter-spacing:.035em}[hidden]{display:none!important}a{color:var(--accent-soft);text-decoration:none;text-underline-offset:.25em}a:hover{text-decoration:underline}button,input{font:inherit;letter-spacing:inherit}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer}:focus-visible{outline:3px solid #4285f470;outline-offset:4px}.read-shell{width:min(1120px,calc(100vw - 64px));max-width:100%;margin:auto;min-height:100svh;display:flex;flex-direction:column}.read-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:#e3eaf5;font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:.045em}.brand:hover{text-decoration:none}.brand-mark{width:30px;height:30px;flex:none;border-radius:9px;box-shadow:0 5px 18px #4285f425;transition:transform .18s ease}.brand:active .brand-mark{transform:scale(.92)}.brand-pressed .brand-mark{animation:brand-tap .32s ease}.brand[aria-busy=true] .brand-mark{animation:cache-pulse .9s ease-in-out infinite alternate}.local-chip{font-size:12px;color:var(--accent-soft);white-space:nowrap}.read-main{padding:22px 0 30px;flex:1;min-width:0}.read-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px}.read-navigation a{position:relative;display:inline-flex;align-items:center;min-height:40px}@media (pointer: coarse){.read-navigation a:before{content:"";position:absolute;inset:-2px 0}}.parse-heading{margin:16px 0 25px}.parse-category{margin:0 0 5px;color:var(--muted);font-size:13px}h1{margin:0;font-size:clamp(23px,2.6vw,30px);line-height:1.55;font-weight:700;overflow-wrap:anywhere}h1 .parse-title-action{color:var(--accent-soft);white-space:nowrap}.parse-description{margin:9px 0 0;color:var(--muted);font-size:14px}.parse-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:min-content 1fr;grid-template-areas:"form result" "rules result";align-items:start;gap:20px 28px}.parse-form{grid-area:form;min-width:0;padding:24px;border:1px solid var(--line);border-radius:18px;background:#101722}.parse-form label{display:block;font-size:15px;font-weight:650;margin-bottom:12px}.parse-form input{width:100%;min-width:0;height:54px;padding:12px 14px;border:1px solid #3a4b63;border-radius:10px;background:#0a101a;color:#e3eaf5;font-size:17px}.parse-form input::placeholder{color:#7f90a8;opacity:1}.parse-form input:focus{border-color:var(--blue)}.parse-form input[aria-invalid=true]{border-color:var(--invalid)}.parse-hint{margin:10px 0 20px;font-size:12px;color:var(--muted)}.parse-actions{display:flex;gap:12px;align-items:center}.parse-submit{flex:1;min-height:48px;padding:10px 18px;border:1px solid #4285f4;border-radius:10px;background:#326bc6;color:#fff;font-weight:700}.parse-submit:hover{background:#3976d7}.parse-submit:disabled{cursor:wait;opacity:.7}.parse-clear{min-height:48px;padding:10px 16px;background:#192335;border:1px solid #3a4b63;border-radius:10px;color:#d6e3f6}.parse-status{min-height:1.7em;margin:12px 0 0;color:var(--muted);font-size:12px}.parse-rules{grid-area:rules;padding:0 8px;min-width:0}.parse-rules h2,.parse-privacy h3{font-size:15px;font-weight:700;color:inherit;margin:0 0 9px}.parse-rules p{margin:0 0 12px;font-size:14px;color:#b2bfd1;overflow-wrap:anywhere}.parse-privacy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.parse-privacy p:last-child{margin-bottom:0}.parse-result{grid-area:result;min-width:0;border:1px solid var(--line);border-radius:18px;background:#0c121c;overflow:hidden;scroll-margin-top:16px}.parse-result>h2{margin:0;padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:650}.parse-output{min-height:330px;padding:22px;overflow-wrap:anywhere}.parse-output>h3{font-size:18px;margin:12px 0}.parse-output>p{color:var(--muted)}.parse-empty{min-height:275px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.empty-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#4285f410;border:1px solid #4285f433;color:var(--accent-soft);font-size:22px;margin-bottom:14px}.parse-empty h3{margin:0 0 7px;font-size:17px;font-weight:600}.parse-empty p{margin:0;max-width:26em;color:var(--muted);font-size:13px}.result-card+.result-card{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}.result-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-bottom:20px}.result-head>div{flex:1 1 220px;min-width:0}.result-kicker{margin:0 0 5px;color:var(--muted);font-size:12px}.result-head h2{font-size:17px;line-height:1.65;margin:0}.result-number{display:block;margin-top:9px;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d6e8;overflow-wrap:anywhere}.status-badge{display:inline-block;padding:4px 9px;border-radius:8px;background:#4285f419;color:var(--accent-soft);font-size:12px;font-weight:650}.status-badge:empty{display:none}.status-badge[data-tone=warning]{background:#e5b75f15;color:var(--warning)}.status-badge[data-tone=invalid]{background:#ff948e15;color:var(--invalid)}.result-grid{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}.result-item{min-width:0;padding-top:12px;border-top:1px solid #202b3b}.result-item-wide{grid-column:1 / -1}.result-item-row-start{grid-column-start:1}.result-item dt{margin-bottom:5px;font-size:12px;color:var(--muted)}.result-item dd{margin:0;font-size:16px;font-weight:550;line-height:1.75;overflow-wrap:anywhere}.result-item[data-tone=valid] dd{color:var(--accent-soft)}.result-item[data-tone=invalid] dd{color:var(--invalid)}.result-item[data-tone=warning] dd,.future-date-note{color:var(--warning)}.future-date-note{margin-left:.32em;white-space:nowrap;font-size:13px}.result-section+.result-section{margin-top:24px}.result-section-title{margin:0 0 13px;color:var(--accent-soft);font-size:14px}.result-notes{margin:22px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.8}[data-reader-type=chinese-telegraph-code] .parse-actions{margin-top:20px}.telegraph-result .result-head{margin-bottom:12px}.telegraph-code-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin-bottom:22px}.telegraph-code-line .result-number{margin:0;word-spacing:.2em}.telegraph-code-line .result-number>span{white-space:nowrap}.telegraph-copy{min-width:80px;min-height:44px;padding:8px 10px;border:1px solid #4285f450;border-radius:9px;background:#4285f414;color:var(--accent-soft);font-size:13px}.telegraph-copy:hover{background:#4285f425}.telegraph-copy:disabled{cursor:wait;opacity:.7}.telegraph-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:14px 22px;margin:12px 0 0;padding:0;list-style:none}.telegraph-pairs li{display:flex;align-items:baseline;gap:10px;padding:4px 0;white-space:nowrap}.telegraph-arrow{color:var(--muted)}.telegraph-digits{font:16px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d6e8}.telegraph-copy-buffer{position:fixed;inset:0 auto auto 0;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}.read-footer{border-top:1px solid var(--line);padding:20px 0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;color:var(--muted);font-size:12px}.copyright{margin-left:auto;white-space:nowrap}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}noscript p{padding:12px;border:1px solid #e5b75f50;color:var(--warning);border-radius:8px}@keyframes brand-tap{50%{transform:scale(.88)}}@keyframes cache-pulse{to{transform:scale(.9);opacity:.7}}@media (max-width: 720px){.read-shell{width:calc(100vw - 32px)}.read-header{padding:18px 0;gap:0}.brand{font-size:clamp(11px,3.3vw,14px);gap:8px}.brand-mark{width:26px;height:26px;border-radius:8px}.local-chip{display:none}.read-main{padding:10px 0 22px}.parse-heading{margin:12px 0 20px}h1{font-size:23px;line-height:1.55}.parse-description{font-size:13px}.parse-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"form" "result" "rules";gap:20px}.parse-form{padding:20px 18px 16px;border-radius:14px}.parse-form input{font-size:16px}.parse-hint{margin-bottom:16px}.parse-status{margin-top:9px}.parse-result{border-radius:14px}.parse-result>h2{padding:15px 18px}.parse-output{min-height:180px;padding:18px}.parse-empty{min-height:180px}.result-head{gap:10px}.result-grid{grid-template-columns:minmax(0,1fr);gap:14px}.result-item dd{font-size:16px}.read-footer{padding-bottom:max(20px,env(safe-area-inset-bottom));gap:16px}.copyright{margin-left:auto}}@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://id.songming.org/read/k2/","url":"https://id.songming.org/read/k2/","name":"汽车识别代号（VIN） 解析 · China Code Kit","description":"汽车识别代号（VIN） 解析工具：在浏览器本地解析号码字段、查看编码规则及可核验的校验结果。无需区分英文大小写，输入不上传、不存储。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","@id":"https://id.songming.org/#website","url":"https://id.songming.org/","name":"China Code Kit"},"mainEntity":{"@type":"WebApplication","name":"汽车识别代号（VIN） 解析","url":"https://id.songming.org/read/k2/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","applicationSubCategory":"交通","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"description":"汽车识别代号（VIN） 解析工具：在浏览器本地解析号码字段、查看编码规则及可核验的校验结果。无需区分英文大小写，输入不上传、不存储。"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"主页","item":"https://id.songming.org/"},{"@type":"ListItem","position":2,"name":"汽车识别代号（VIN） 解析","item":"https://id.songming.org/read/k2/"}]}]}</script>
+    <script src="./assets/app/canonical-entry.js" async></script>
+  </head>
+  <body>
+    <div class="read-shell">
+      <header class="read-header">
+        <a class="brand" id="update-site" href="./" aria-label="中国各类号码本地解读/生成工具，返回主页" data-local-link>
+          <img class="brand-mark" src="./assets/icons/icon-192.png" alt="" width="30" height="30" aria-hidden="true" />
+          <span>中国各类号码本地解读/生成工具</span>
+        </a>
+        <span class="local-chip">离线 · 本地 · 不留痕</span>
+      </header>
+      <main class="read-main">
+        <nav class="read-navigation" aria-label="页面导航">
+          <a href="./" data-local-link>← 返回主页</a>
+          <a href="./encode/k2/" data-local-link>生成此类号码 →</a>
+        </nav>
+        <div class="parse-heading">
+          <p class="parse-category">中华人民共和国</p>
+          <h1>汽车识别代号（VIN） <span class="parse-title-action">解析</span></h1>
+          <p class="parse-description">读懂号码的组成与含义，查看可核验的编码结果。</p>
+        </div>
+        <div class="parse-layout">
+          <form class="parse-form" id="parse-form" autocomplete="off" novalidate>
+            <label for="parse-number">输入汽车识别代号（VIN）</label>
+            <input id="parse-number" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" placeholder="输入号码" aria-describedby="parse-hint" />
+            <p class="parse-hint" id="parse-hint">无需区分英文大小写；空格和常见中英文标点均可兼容。</p>
+            <div class="parse-actions">
+              <button class="parse-submit" id="parse-submit" type="submit">解析号码</button>
+              <button class="parse-clear" id="parse-clear" type="button" hidden>清空</button>
+            </div>
+            <p class="parse-status" id="parse-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <noscript><p>解析在浏览器本地运行，请启用 JavaScript。下方编码规则无需脚本即可阅读。</p></noscript>
+          </form>
+          <section class="parse-result" aria-labelledby="result-title">
+            <h2 id="result-title">解析结果</h2>
+            <div class="parse-output" id="parse-output" tabindex="0" aria-label="解析结果内容">
+              <div class="parse-empty">
+                <span class="empty-symbol" aria-hidden="true">≡</span>
+                <h3>等待解析</h3>
+                <p>填写号码并点击「解析号码」，<br />在这里查看字段含义与编码检查结果。</p>
+              </div>
+            </div>
+          </section>
+          <section class="parse-rules" aria-labelledby="rules-title">
+            <h2 id="rules-title">编码规则</h2>
+            <p>VIN 为 17 位，包含 WMI、车辆描述、校验位和车辆指示信息。编码不使用字母 I、O、Q，第 9 位校验位按加权 MOD 11 计算。</p>
+            <p>本页解析号码本身的编码信息，不查询持有人或机构档案。编码符合规则不代表证件真实或当前有效。</p>
+            <div class="parse-privacy">
+              <h3>隐私说明</h3>
+              <p>对输入内容的解析均在浏览器中完全本地化运行，不上传、不存储。浏览器页面刷新后不再显示。</p>
+            </div>
+          </section>
+        </div>
+      </main>
+      <footer class="read-footer">
+        <span class="copyright">© 2026 Songming.org</span>
+        <span class="visually-hidden" id="cache-status" role="status" aria-live="polite"></span>
+      </footer>
+    </div>
+    <script src="./assets/app/read-bootstrap.js"></script>
+  </body>
+</html>

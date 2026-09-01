@@ -1,0 +1,1 @@
+var c=new Map;function l(e,s){var n;let o=c.get(e)??0,r;if(o&&typeof document<"u"&&document.baseURI&&((n=globalThis.location)==null?void 0:n.protocol)!=="file:"){let t=new URL("./assets/"+e,document.baseURI);t.searchParams.set("id-tool-retry",String(o)),r=import(t.href)}else r=s();return r.catch(t=>{throw c.set(e,o+1),t})}export{l as a};
