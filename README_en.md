@@ -27,6 +27,7 @@ China Code Kit brings those rules into one local web application. A user can pas
 - Produces five unique examples when a format contains a random serial field, or one deterministic result when it does not
 - Runs from local files as well as HTTP(S), with no installation required
 - Uses one responsive dark interface and avoids waiting for large reference tables before rendering the page
+- Keeps the desktop catalog expanded in a responsive two-to-five-column layout, with touch-friendly collapsible groups on phones; the initial layout is rendered directly from static HTML and CSS
 
 ## Coverage
 

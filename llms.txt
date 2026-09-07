@@ -224,8 +224,8 @@
 - [建筑工程施工许可证编号 解析](https://id.songming.org/read/s1/): 当前类型的本地字段解析、编码校验与规则说明。
 - [一级建造师注册编号](https://id.songming.org/encode/s2/): 编码规则说明与浏览器本地生成。
 - [一级建造师注册编号 解析](https://id.songming.org/read/s2/): 当前类型的本地字段解析、编码校验与规则说明。
-- [勘察设计注册工程师注册执业证书证书编号](https://id.songming.org/encode/s3/): 编码规则说明与浏览器本地生成。
-- [勘察设计注册工程师注册执业证书证书编号 解析](https://id.songming.org/read/s3/): 当前类型的本地字段解析、编码校验与规则说明。
+- [勘察设计注册工程师注册执业证书编号](https://id.songming.org/encode/s3/): 编码规则说明与浏览器本地生成。
+- [勘察设计注册工程师注册执业证书编号 解析](https://id.songming.org/read/s3/): 当前类型的本地字段解析、编码校验与规则说明。
 - [建筑施工企业安全生产许可证编号](https://id.songming.org/encode/s5/): 编码规则说明与浏览器本地生成。
 - [建筑施工企业安全生产许可证编号 解析](https://id.songming.org/read/s5/): 当前类型的本地字段解析、编码校验与规则说明。
 - [建筑施工特种作业操作资格证书编号](https://id.songming.org/encode/s6/): 编码规则说明与浏览器本地生成。
@@ -281,16 +281,16 @@
 
 - [安全生产许可证编号](https://id.songming.org/encode/w1/): 编码规则说明与浏览器本地生成。
 - [安全生产许可证编号 解析](https://id.songming.org/read/w1/): 当前类型的本地字段解析、编码校验与规则说明。
-- [中级注册安全工程师注册证书证书编号](https://id.songming.org/encode/w2/): 编码规则说明与浏览器本地生成。
-- [中级注册安全工程师注册证书证书编号 解析](https://id.songming.org/read/w2/): 当前类型的本地字段解析、编码校验与规则说明。
+- [中级注册安全工程师注册证书编号](https://id.songming.org/encode/w2/): 编码规则说明与浏览器本地生成。
+- [中级注册安全工程师注册证书编号 解析](https://id.songming.org/read/w2/): 当前类型的本地字段解析、编码校验与规则说明。
 - [特种作业操作证档案编码](https://id.songming.org/encode/w3/): 编码规则说明与浏览器本地生成。
 - [特种作业操作证档案编码 解析](https://id.songming.org/read/w3/): 当前类型的本地字段解析、编码校验与规则说明。
 - [安全生产知识和管理能力考核合格证档案编码](https://id.songming.org/encode/w5/): 编码规则说明与浏览器本地生成。
 - [安全生产知识和管理能力考核合格证档案编码 解析](https://id.songming.org/read/w5/): 当前类型的本地字段解析、编码校验与规则说明。
 - [危险化学品经营许可证编号](https://id.songming.org/encode/w6/): 编码规则说明与浏览器本地生成。
 - [危险化学品经营许可证编号 解析](https://id.songming.org/read/w6/): 当前类型的本地字段解析、编码校验与规则说明。
-- [危险化学品安全使用许可证证书编号](https://id.songming.org/encode/w7/): 编码规则说明与浏览器本地生成。
-- [危险化学品安全使用许可证证书编号 解析](https://id.songming.org/read/w7/): 当前类型的本地字段解析、编码校验与规则说明。
+- [危险化学品安全使用许可证编号](https://id.songming.org/encode/w7/): 编码规则说明与浏览器本地生成。
+- [危险化学品安全使用许可证编号 解析](https://id.songming.org/read/w7/): 当前类型的本地字段解析、编码校验与规则说明。
 - [危险化学品登记证编号](https://id.songming.org/encode/w8/): 编码规则说明与浏览器本地生成。
 - [危险化学品登记证编号 解析](https://id.songming.org/read/w8/): 当前类型的本地字段解析、编码校验与规则说明。
 - [烟花爆竹经营（批发）许可证编号](https://id.songming.org/encode/w9/): 编码规则说明与浏览器本地生成。
@@ -305,8 +305,8 @@
 - [非药品类易制毒化学品生产备案证明编号 解析](https://id.songming.org/read/w13/): 当前类型的本地字段解析、编码校验与规则说明。
 - [非药品类易制毒化学品经营备案证明编号](https://id.songming.org/encode/w15/): 编码规则说明与浏览器本地生成。
 - [非药品类易制毒化学品经营备案证明编号 解析](https://id.songming.org/read/w15/): 当前类型的本地字段解析、编码校验与规则说明。
-- [安全评价机构资质证书证书编号](https://id.songming.org/encode/w16/): 编码规则说明与浏览器本地生成。
-- [安全评价机构资质证书证书编号 解析](https://id.songming.org/read/w16/): 当前类型的本地字段解析、编码校验与规则说明。
+- [安全评价机构资质证书编号](https://id.songming.org/encode/w16/): 编码规则说明与浏览器本地生成。
+- [安全评价机构资质证书编号 解析](https://id.songming.org/read/w16/): 当前类型的本地字段解析、编码校验与规则说明。
 - [安全生产检测检验机构资质证书编号](https://id.songming.org/encode/w17/): 编码规则说明与浏览器本地生成。
 - [安全生产检测检验机构资质证书编号 解析](https://id.songming.org/read/w17/): 当前类型的本地字段解析、编码校验与规则说明。
 - [注册消防工程师注册证书注册号](https://id.songming.org/encode/w18/): 编码规则说明与浏览器本地生成。

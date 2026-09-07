@@ -334,7 +334,7 @@ async function synchronizeSupportOverview() {
     ).join("");
     return `<section class="support-category support-overview-category" aria-labelledby="${titleId}"><h3 class="support-overview-heading" id="${titleId}"><span>${escapeHtml(category.name)}</span><small>${category.items.length} 类</small></h3><ul tabindex="0" aria-labelledby="${titleId}">${items}</ul></section>`;
   }).join("\n              ");
-  const overview = `<!-- support-overview:start -->\n            <div class="support-overview">\n              ${categories}\n            </div>\n            <!-- support-overview:end -->`;
+  const overview = `<!-- support-overview:start -->\n            <div class="support-overview" role="region" aria-label="号码类型目录" tabindex="0">\n              ${categories}\n            </div>\n            <!-- support-overview:end -->`;
   let updated = source.replace(marker, overview);
   const count = NUMBER_CATEGORIES.reduce((sum, category) => sum + category.items.length, 0);
   updated = updated.replace(/(<span data-support-count>)[^<]*(<\/span>)/,

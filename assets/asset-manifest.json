@@ -1,5 +1,5 @@
 {
-  "version": "42288b579d4f",
+  "version": "f45375589313",
   "assets": [
     "./index.html",
     "./index/index.html",
@@ -1005,12 +1005,13 @@
     "./assets/app/web/chunks/chunk-PFPSKGEB.js",
     "./assets/app/web/chunks/chunk-R2NU4RN5.js",
     "./assets/app/web/chunks/chunk-VS5TSWAW.js",
+    "./assets/app/web/chunks/chunk-Y2RH4OKJ.js",
     "./assets/app/web/chunks/data-service-47ECLZVL.js",
     "./assets/app/web/chunks/generator-telephone-Q4GBBCWM.js",
-    "./assets/app/web/chunks/interpreter-KIUAXCCO.js",
+    "./assets/app/web/chunks/interpreter-BG6CV2FA.js",
     "./assets/app/web/chunks/interpreter-XO4LABF2.js",
     "./assets/app/web/chunks/read-engine-AK37XGRY.js",
-    "./assets/app/web/chunks/read-engine-JP76LUCX.js",
+    "./assets/app/web/chunks/read-engine-PAMURSUG.js",
     "./assets/app/web/chunks/telegraph-result-BTHMPT3H.js",
     "./assets/app/web/chunks/vehicle-plates-AKBJMA2P.js",
     "./assets/app/web/main.js",
@@ -1834,24 +1835,25 @@
     "./assets/app/web/chunks/chunk-3IY3NUEN.js",
     "./assets/app/web/chunks/chunk-75CXA42G.js",
     "./assets/app/web/chunks/chunk-ABTGMDW6.js",
-    "./assets/app/web/chunks/chunk-BNJ7E25X.js",
     "./assets/app/web/chunks/chunk-FH64HEHF.js",
     "./assets/app/web/chunks/chunk-L4Z7WCT3.js",
     "./assets/app/web/chunks/chunk-PB3JTDSC.js",
     "./assets/app/web/chunks/chunk-PFPSKGEB.js",
     "./assets/app/web/chunks/chunk-R2NU4RN5.js",
     "./assets/app/web/chunks/chunk-VS5TSWAW.js",
+    "./assets/app/web/chunks/chunk-Y2RH4OKJ.js",
     "./assets/app/web/chunks/data-service-47ECLZVL.js",
     "./assets/app/web/chunks/generator-telephone-Q4GBBCWM.js",
-    "./assets/app/web/chunks/interpreter-XO4LABF2.js",
-    "./assets/app/web/chunks/read-engine-AK37XGRY.js",
+    "./assets/app/web/chunks/interpreter-BG6CV2FA.js",
+    "./assets/app/web/chunks/read-engine-PAMURSUG.js",
     "./assets/app/web/chunks/telegraph-result-BTHMPT3H.js",
     "./assets/app/web/chunks/vehicle-plates-AKBJMA2P.js",
     "./assets/app/web/main.js",
     "./assets/app/web/read-page.js"
   ],
   "webPreviousAssets": [
-    "./assets/app/web/chunks/interpreter-KIUAXCCO.js",
-    "./assets/app/web/chunks/read-engine-JP76LUCX.js"
+    "./assets/app/web/chunks/chunk-BNJ7E25X.js",
+    "./assets/app/web/chunks/interpreter-XO4LABF2.js",
+    "./assets/app/web/chunks/read-engine-AK37XGRY.js"
   ]
 }
