@@ -84,6 +84,24 @@ const VIN_VALUES = new Map(Object.entries({
 const VIN_WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
 const RANDOM_FIELD_SENTINEL = "__RANDOM__";
 const DIPLOMATIC_INSTITUTION_RANDOM_CODES = "101/102/103/104/105/106/107/108/109/110/111/112/113/114/115/116/117/118/119/120/121/122/123/124/125/126/127/128/129/130/131/132/133/134/135/136/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185/186/187/188/189/190/191/192/193/194/195/196/197/198/199/200/201/202/203/204/205/206/207/208/209/210/211/212/213/214/215/216/217/218/219/220/221/222/223/224/225/226/227/228/229/230/231/232/233/234/235/236/237/238/239/240/241/242/243/244/245/246/247/248/249/250/251/252/253/254/255/256/257/258/260/261/262/263/264/265/266/267/268/269/270/271/272/273/274/275/276/277/278/279/280/159/259/300/301/302/303/304/305/306/307/308/309/310/311/312/313/314/315/317/318/319/321/323/326".split("/");
+/** @type {Array<[string, string]>} */
+const MINERAL_CATEGORY_OPTIONS = [
+  ["1", "1 · 能源矿产（含油气矿产）"], ["2", "2 · 黑色金属矿产"], ["3", "3 · 有色金属矿产"],
+  ["4", "4 · 贵金属、铂族金属矿产"], ["5", "5 · 稀有稀土及分散元素矿产"],
+  ["6", "6 · 非金属矿产"], ["7", "7 · 建材矿产"], ["8", "8 · 水气矿产"],
+];
+/** @type {Array<[string, string]>} */
+const EXPLORATION_TRANSFER_OPTIONS = [
+  ["1", "1 · 申请在先（仅适用于 2020 年 5 月 1 日前批准设立的探矿权）"],
+  ["2", "2 · 招标"], ["3", "3 · 拍卖"], ["4", "4 · 挂牌"], ["5", "5 · 协议出让"],
+  ["6", "6 · 政府出资（仅适用于 2020 年 5 月 1 日前批准设立的探矿权）"],
+];
+/** @type {Array<[string, string]>} */
+const MINING_TRANSFER_OPTIONS = [
+  ["1", "1 · 探矿权转采矿权"], ["2", "2 · 协议出让"],
+  ["3", "3 · 招标拍卖挂牌（仅适用于 2020 年 5 月 1 日前批准设立的采矿权）"],
+  ["4", "4 · 招标"], ["5", "5 · 拍卖"], ["6", "6 · 挂牌"],
+];
 
 /** @type {Map<string, GeneratorFormConfig>} */
 const CONFIGS = new Map();
@@ -1260,8 +1278,22 @@ configure("natural-resource-unit", [
   select("authorityLevel", "首次登记机构级别", "4", [["1", "1 · 国家级"], ["2", "2 · 省级"], ["3", "3 · 地级"], ["4", "4 · 县级"]]),
   select("resourceType", "自然资源类型", "31", NATURAL_RESOURCE_TYPES),
 ], (values) => `${values.scope === "cross" ? "860000" : values.area}${values.authorityLevel}${values.resourceType}${randomSerial(6)}`);
-configure("exploration-license", [areaField("authority", "登记机关或地区代码"), yearField(1986, "year", "登记年份")], (values) => `T${values.authority}${values.year}${randomSerial(12)}`);
-configure("mining-license", [areaField("authority", "登记机关或地区代码"), yearField(1986, "year", "登记年份")], (values) => `C${values.authority}${values.year}${randomSerial(12)}`);
+const mineralRightsAuthorityFields = () => [
+  radio("authorityLevel", "发证机关", "local", [["local", "地方自然资源主管部门"], ["national", "自然资源部"]]),
+  areaField("authorityArea", "发证机关所在地", { when: { field: "authorityLevel", values: ["local"] } }),
+  yearField(1986, "issueYear", "发证年份"),
+  monthField("issueMonth", "发证月份"),
+  select("mineralCategory", "矿产分类", "6", MINERAL_CATEGORY_OPTIONS),
+];
+configure("exploration-license", [
+  ...mineralRightsAuthorityFields(),
+  select("transferMethod", "出让方式", "5", EXPLORATION_TRANSFER_OPTIONS),
+], (values) => `T${values.authorityLevel === "national" ? "100000" : values.authorityArea}${values.issueYear}${values.issueMonth}${values.mineralCategory}0${values.transferMethod}${randomSerial(7)}`);
+configure("mining-license", [
+  ...mineralRightsAuthorityFields(),
+  select("associationType", "共伴生类型", "1", [["1", "1 · 非油气矿产单一矿种"], ["2", "2 · 非油气矿产有伴生矿种"], ["3", "3 · 油气矿产"]]),
+  select("transferMethod", "出让方式", "2", MINING_TRANSFER_OPTIONS),
+], (values) => `C${values.authorityLevel === "national" ? "100000" : values.authorityArea}${values.issueYear}${values.issueMonth}${values.mineralCategory}${values.associationType}${values.transferMethod}${randomSerial(7)}`);
 configure("pollutant-unit", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18, hint: "该主体代码具有实际意义，不会随机生成" })], (values) => compactNumber(values.uscc), false);
 configure("stationary-source", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18 }), select("specialMark", "赋码机关", "P", [["P", "P · 国家赋码"], ["L", "L · 省、市、区县级赋码"]])], stationarySource);
 configure("production-facility", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22 })], (values) => `${values.source}-MF-${randomSerial(4)}`);

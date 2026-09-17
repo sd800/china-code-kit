@@ -124,6 +124,24 @@ const NATURAL_RESOURCE_TYPES = new Map([
   ["30", "水流"], ["31", "河流"], ["32", "湖泊"], ["33", "水库水面"], ["34", "冰川及永久积雪"],
   ["40", "国务院确定的重点国有林区"], ["50", "湿地"], ["60", "森林"], ["70", "草原"], ["80", "荒地"], ["90", "探明储量的矿产资源"],
 ]);
+const MINERAL_CATEGORIES = new Map([
+  ["1", "能源矿产（含油气矿产）"], ["2", "黑色金属矿产"], ["3", "有色金属矿产"],
+  ["4", "贵金属、铂族金属矿产"], ["5", "稀有稀土及分散元素矿产"],
+  ["6", "非金属矿产"], ["7", "建材矿产"], ["8", "水气矿产"],
+]);
+const MINING_ASSOCIATION_TYPES = new Map([
+  ["1", "非油气矿产单一矿种"], ["2", "非油气矿产有伴生矿种"], ["3", "油气矿产"],
+]);
+const EXPLORATION_TRANSFER_METHODS = new Map([
+  ["1", "申请在先（仅适用于 2020 年 5 月 1 日前批准设立的探矿权）"],
+  ["2", "招标"], ["3", "拍卖"], ["4", "挂牌"], ["5", "协议出让"],
+  ["6", "政府出资（仅适用于 2020 年 5 月 1 日前批准设立的探矿权）"],
+]);
+const MINING_TRANSFER_METHODS = new Map([
+  ["1", "探矿权转采矿权"], ["2", "协议出让"],
+  ["3", "招标拍卖挂牌（仅适用于 2020 年 5 月 1 日前批准设立的采矿权）"],
+  ["4", "招标"], ["5", "拍卖"], ["6", "挂牌"],
+]);
 const SURVEY_DESIGN_PROFESSIONS = new Map([
   ["S", "一级注册结构工程师"], ["S2", "二级注册结构工程师"], ["AY", "注册土木工程师（岩土）"],
   ["F", "注册化工工程师"], ["CN", "注册公用设备工程师（暖通空调）"],
@@ -270,6 +288,15 @@ function regionName(code, context) {
  */
 function usccRegistrationRegionName(code, context) {
   return code === "100000" ? "国家" : regionName(code, context);
+}
+
+/**
+ * 矿业权许可证中的 100000 是自然资源部专用发证机关代码，
+ * 不是普通 GB/T 2260 行政区划代码。
+ * @param {string} code @param {InterpreterContext} context
+ */
+function mineralRightsAuthorityName(code, context) {
+  return code === "100000" ? "自然资源部" : regionName(code, context);
 }
 
 /** @param {string} code @param {InterpreterContext} context */
@@ -1673,8 +1700,32 @@ register("natural-resource-unit", /^(\d{6})([1-4])(\d{2})(\d{6})$/, (match, valu
     ],
   };
 });
-register("exploration-license", /^T(\d{6})(\d{4})(\d{12})$/, (match, value, context) => ({ standard: `T${match[1]}${match[2]}${match[3]}`, valid: yearLooksValid(match[2], 1986), fields: [{ label: "许可证类型", value: "勘查许可证" }, { label: "登记管理机关或地区代码", value: regionName(match[1], context) }, { label: "登记年份", value: match[2] }, { label: "顺序号", value: match[3] }] }));
-register("mining-license", /^C(\d{6})(\d{4})(\d{12})$/, (match, value, context) => ({ standard: `C${match[1]}${match[2]}${match[3]}`, valid: yearLooksValid(match[2], 1986), fields: [{ label: "许可证类型", value: "采矿许可证" }, { label: "登记管理机关或地区代码", value: regionName(match[1], context) }, { label: "登记年份", value: match[2] }, { label: "顺序号", value: match[3] }] }));
+register("exploration-license", /^T(\d{6})((?:19|20)\d{2})(0[1-9]|1[0-2])([1-8])(0)([1-6])(\d{7})$/, (match, value, context) => ({
+  standard: match[0],
+  valid: yearLooksValid(match[2], 1986),
+  fields: [
+    { label: "许可证类型", value: "勘查许可证" },
+    { label: "发证机关", value: mineralRightsAuthorityName(match[1], context), wide: true },
+    { label: "发证年月", value: `${match[2]} 年 ${match[3]} 月` },
+    { label: "矿产分类", value: describeCode(match[4], MINERAL_CATEGORIES), wide: true },
+    { label: "共伴生类型", value: "0 - 勘查许可证固定代码" },
+    { label: "出让方式", value: describeCode(match[6], EXPLORATION_TRANSFER_METHODS), wide: true },
+    { label: "顺序码", value: match[7] },
+  ],
+}));
+register("mining-license", /^C(\d{6})((?:19|20)\d{2})(0[1-9]|1[0-2])([1-8])([1-3])([1-6])(\d{7})$/, (match, value, context) => ({
+  standard: match[0],
+  valid: yearLooksValid(match[2], 1986),
+  fields: [
+    { label: "许可证类型", value: "采矿许可证" },
+    { label: "发证机关", value: mineralRightsAuthorityName(match[1], context), wide: true },
+    { label: "发证年月", value: `${match[2]} 年 ${match[3]} 月` },
+    { label: "矿产分类", value: describeCode(match[4], MINERAL_CATEGORIES), wide: true },
+    { label: "共伴生类型", value: describeCode(match[5], MINING_ASSOCIATION_TYPES), wide: true },
+    { label: "出让方式", value: describeCode(match[6], MINING_TRANSFER_METHODS), wide: true },
+    { label: "顺序码", value: match[7] },
+  ],
+}));
 
 register("pollutant-unit", new RegExp(`^([159Y][1239]${USCC_BODY}{16})$`), (match, value, context) => ({ standard: match[1], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "编码类别", value: "A 类排污单位代码（采用统一社会信用代码）" }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }] }));
 register("pollutant-unit", /^HB(\d{6})([1-5])000((?!00000)\d{5})([A-HJ-NP-Z])$/, (match, value, context) => ({

@@ -260,8 +260,8 @@ define("legal-professional-qualification", "法律职业资格证书编号由 A�
 define("administrative-division-code", "行政区划数字代码按 6 位省、地、县层级编排。省级字母代码采用 CN-BJ 形式。生成页可选择数字代码层级或省级字母代码。识别时还接受省级行政区名称、全名和中文简称。", () => "110000", false);
 define("real-estate-unit", "不动产单元代码由 6 位行政区划、地籍区、地籍子区、宗地特征码、宗地顺序号、定着物特征码和定着物单元号组成。", () => `110105001001GB${randomSerial(5)}F${randomSerial(8)}`);
 define("natural-resource-unit", "自然资源登记单元代码共 15 位：6 位登记单元所在行政区划、1 位首次登记机构级别、2 位自然资源类型和 6 位顺序号。跨省级行政区划的登记单元使用 860000。", () => `110105431${randomSerial(6)}`);
-define("exploration-license", "勘查许可证证号以 T 开头，后接 6 位登记机关或地区代码、4 位登记年份和 12 位顺序号。", () => `T110000${currentYear()}${randomSerial(12)}`);
-define("mining-license", "采矿许可证证号以 C 开头，后接 6 位登记机关或地区代码、4 位登记年份和 12 位顺序号。", () => `C110000${currentYear()}${randomSerial(12)}`);
+define("exploration-license", "勘查许可证证号共 23 位，以 T 开头，后接 6 位发证机关行政区划码、6 位发证年月、1 位矿产分类、固定共伴生标识 0、1 位出让方式和 7 位顺序码。自然资源部使用 100000。", () => `T110000${currentYear()}01605${randomSerial(7)}`);
+define("mining-license", "采矿许可证证号共 23 位，以 C 开头，后接 6 位发证机关行政区划码、6 位发证年月、1 位矿产分类、1 位共伴生标识、1 位出让方式和 7 位顺序码。自然资源部使用 100000。", () => `C110000${currentYear()}01612${randomSerial(7)}`);
 define("pollutant-unit", "A 类排污单位代码直接采用有效的 18 位统一社会信用代码，并使用 MOD 31 校验字符。", () => randomUnifiedSocialCredit());
 define("stationary-source", "固定污染源代码由 18 位排污单位代码、3 位固定场所顺序码和 1 位赋码机关特别标识组成。特别标识在国家赋码时使用 P，在省、市、区县级赋码时使用 L。", () => fixedPollutantSource());
 define("production-facility", "生产设施代码由固定污染源代码、MF 设施标识和 4 位设施流水号组成。", () => `${fixedPollutantSource()}-MF-${randomSerial(4)}`);
