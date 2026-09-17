@@ -893,7 +893,8 @@ configure("co-production-film-license", [yearField(1979, "year", "发证年份")
 configure("unified-social-credit-identifier", [
   select("department", "登记管理部门", "9", USCC_DEPARTMENT_OPTIONS),
   { id: "organizationType", label: "机构类别", defaultValue: "1", type: "select", options: USCC_ORGANIZATION_TYPE_GROUPS["9"], optionsFrom: "department", optionsBy: USCC_ORGANIZATION_TYPE_GROUPS },
-  areaField("areaCode", "登记管理机关行政区划"),
+  radio("registrationLevel", "登记管理机关层级", "local", [["local", "地方"], ["national", "国家"]]),
+  areaField("areaCode", "登记管理机关行政区划", { when: { field: "registrationLevel", values: ["local"] } }),
   customRandom("subjectCode", "主体标识码本体代码", "12345678", {
     pattern: "[0-9A-HJ-NP-RTUWXY]{8}", maxLength: 8,
     rangeHint: "输入范围：8 位数字或大写英文字母（不使用 I、O、S、V、Z）",
@@ -903,7 +904,8 @@ configure("unified-social-credit-identifier", [
     ? randomCharacters(USCC_CHARACTERS, 8)
     : values.subjectCode;
   const subjectCode = organizationCode(subjectBody);
-  return unifiedSocialCredit(`${values.department}${values.organizationType}${values.areaCode}${subjectCode}`);
+  const registrationArea = values.registrationLevel === "national" ? "100000" : values.areaCode;
+  return unifiedSocialCredit(`${values.department}${values.organizationType}${registrationArea}${subjectCode}`);
 }, (values) => values.subjectCode === RANDOM_FIELD_SENTINEL);
 configure("organization-identifier", [], () => {
   const body = randomCharacters(ORGANIZATION_CODE_CHARACTERS, 8);

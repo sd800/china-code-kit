@@ -191,7 +191,7 @@ define("film-sequence-identifier", "新版影片排次号为 12 位：3 位国�
 define("co-production-film-license", "中外合作摄制电影片许可证号由“影合证字”、发证年份和年度许可证序号组成。", () => `影合证字〔${currentYear()}〕第${randomSerial(4)}号`);
 
 // 市场
-define("unified-social-credit-identifier", "统一社会信用代码为 18 位：登记管理部门、与该部门对应的机构类别、6 位行政区划、按 GB 11714 编制的 9 位主体标识码，以及 1 位 MOD 31 校验字符。登记类型适配 GB 32100—2015 第 1 号修改单。", () => randomUnifiedSocialCredit());
+define("unified-social-credit-identifier", "统一社会信用代码为 18 位：登记管理部门、与该部门对应的机构类别、6 位登记管理机关行政区划码、按 GB 11714 编制的 9 位主体标识码，以及 1 位 MOD 31 校验字符。国家级登记管理机关使用 100000。登记类型适配 GB 32100—2015 第 1 号修改单。", () => randomUnifiedSocialCredit());
 define("organization-identifier", "组织机构代码按 GB 11714 编制，共 9 位：前 8 位为由数字或大写英文字母组成的本体代码，第 9 位为按加权 MOD 11 计算的校验码。规范写法在校验码前使用连字符。", () => {
   const body = randomCharacters("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", 8);
   return `${body}-${calculateOrganizationCodeCheck(body)}`;

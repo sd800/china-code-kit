@@ -263,6 +263,15 @@ function regionName(code, context) {
   return result.known ? result.display : "未收录的行政区划";
 }
 
+/**
+ * 统一社会信用代码中的 100000 是国家级登记管理机关专用值，
+ * 不是普通 GB/T 2260 行政区划代码，不能交给行政区划库兜底。
+ * @param {string} code @param {InterpreterContext} context
+ */
+function usccRegistrationRegionName(code, context) {
+  return code === "100000" ? "国家" : regionName(code, context);
+}
+
 /** @param {string} code @param {InterpreterContext} context */
 function applicationRegionName(code, context) {
   const result = context.regions.lookupApplication(code);
@@ -872,7 +881,7 @@ register("unified-social-credit-identifier", /^([1-9ANY][1-59][0-9ABCDEFGHJKLMNP
   fields: [
     { label: "登记管理部门", value: describeCode(match[1][0], USCC_DEPARTMENTS) },
     { label: "机构类别", value: describeCode(match[1].slice(0, 2), USCC_ORGANIZATION_TYPES) },
-    { label: "登记管理机关行政区划", value: regionName(match[1].slice(2, 8), context) },
+    { label: "登记管理机关行政区划", value: usccRegistrationRegionName(match[1].slice(2, 8), context) },
     { label: "主体标识码", value: `${match[1].slice(8, 16)}-${match[1][16]}` },
     { label: "主体标识码本体代码", value: match[1].slice(8, 16) },
     { label: "主体标识码校验码", value: match[1][16] },
@@ -1667,7 +1676,7 @@ register("natural-resource-unit", /^(\d{6})([1-4])(\d{2})(\d{6})$/, (match, valu
 register("exploration-license", /^T(\d{6})(\d{4})(\d{12})$/, (match, value, context) => ({ standard: `T${match[1]}${match[2]}${match[3]}`, valid: yearLooksValid(match[2], 1986), fields: [{ label: "许可证类型", value: "勘查许可证" }, { label: "登记管理机关或地区代码", value: regionName(match[1], context) }, { label: "登记年份", value: match[2] }, { label: "顺序号", value: match[3] }] }));
 register("mining-license", /^C(\d{6})(\d{4})(\d{12})$/, (match, value, context) => ({ standard: `C${match[1]}${match[2]}${match[3]}`, valid: yearLooksValid(match[2], 1986), fields: [{ label: "许可证类型", value: "采矿许可证" }, { label: "登记管理机关或地区代码", value: regionName(match[1], context) }, { label: "登记年份", value: match[2] }, { label: "顺序号", value: match[3] }] }));
 
-register("pollutant-unit", new RegExp(`^([159Y][1239]${USCC_BODY}{16})$`), (match, value, context) => ({ standard: match[1], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "编码类别", value: "A 类排污单位代码（采用统一社会信用代码）" }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }] }));
+register("pollutant-unit", new RegExp(`^([159Y][1239]${USCC_BODY}{16})$`), (match, value, context) => ({ standard: match[1], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "编码类别", value: "A 类排污单位代码（采用统一社会信用代码）" }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }] }));
 register("pollutant-unit", /^HB(\d{6})([1-5])000((?!00000)\d{5})([A-HJ-NP-Z])$/, (match, value, context) => ({
   standard: `hb${match[1]}${match[2]}000${match[3]}${match[4].toLowerCase()}`,
   fields: [
@@ -1679,11 +1688,11 @@ register("pollutant-unit", /^HB(\d{6})([1-5])000((?!00000)\d{5})([A-HJ-NP-Z])$/,
   ],
 }));
 const stationaryPattern = new RegExp(`^([159Y][1239]${USCC_BODY}{16})((?!000)\\d{3})([LP])$`);
-register("stationary-source", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "排污单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
-register("pollutant-discharge-license", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "责任单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
-register("production-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])MF((?!0000)\\d{4})$`), (match, value, context) => ({ standard: `${match[1]}-MF-${match[2]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }, { label: "设施标识", value: "MF - 生产设施" }, { label: "设施流水号", value: match[2] }] }));
-register("pollution-treatment-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])T([AWNS])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-T${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: describeCode(match[2], new Map([["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])) }, { label: "治理设施流水号", value: match[3] }] }));
-register("discharge-outlet", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])D([AW])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-D${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: regionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: match[2] === "A" ? "A - 废气" : "W - 废水" }, { label: "排放口流水号", value: match[3] }] }));
+register("stationary-source", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "排污单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
+register("pollutant-discharge-license", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "责任单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
+register("production-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])MF((?!0000)\\d{4})$`), (match, value, context) => ({ standard: `${match[1]}-MF-${match[2]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "设施标识", value: "MF - 生产设施" }, { label: "设施流水号", value: match[2] }] }));
+register("pollution-treatment-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])T([AWNS])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-T${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: describeCode(match[2], new Map([["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])) }, { label: "治理设施流水号", value: match[3] }] }));
+register("discharge-outlet", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])D([AW])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-D${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: match[2] === "A" ? "A - 废气" : "W - 废水" }, { label: "排放口流水号", value: match[3] }] }));
 register("radioactive-source", /^([0-9]{2}|[A-Z]{2})(\d{2}|NN)([0-9A-Z]{2})(\d{5})([1-5N])$/, async (match, value, context) => {
   const domestic = /^\d{2}$/.test(match[1]);
   const country = !domestic && match[1] !== "ZZ" && context.getCountryAlpha2 ? await context.getCountryAlpha2(match[1]) : null;
