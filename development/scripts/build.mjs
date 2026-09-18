@@ -4,6 +4,7 @@ import { dirname, relative, resolve } from "node:path";
 import { deflateSync } from "node:zlib";
 import { build, transform } from "esbuild";
 import { BUSINESS_CATEGORIES, GENERATOR_ROUTES, NUMBER_ROUTES, NUMBER_CATEGORIES, numberEntryPath } from "../../assets/app/core/catalog.js";
+import { CACHE_MODE_ENABLED } from "../../assets/app/core/cache-mode.js";
 import { generateReadPages, readPageSubject } from "./read-pages.mjs";
 import { createGeneratorPage, prepareGeneratorStyles } from "./generator-pages.mjs";
 import { createBusinessCatalog } from "./business-catalog.mjs";
@@ -132,7 +133,7 @@ await synchronizeServiceWorkerCacheMode();
 
 const browserTargets = ["chrome90", "edge90", "firefox90", "safari14"];
 const webRoot = resolve(root, "assets/app/web");
-const previousWebFiles = await loadPreviousWebGeneration();
+const previousWebFiles = CACHE_MODE_ENABLED ? await loadPreviousWebGeneration() : new Map();
 await mkdir(webRoot, { recursive: true });
 
 const [, , , webBuild] = await Promise.all([

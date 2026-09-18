@@ -1283,10 +1283,6 @@ configure("fiscal-electronic-bill", [
   text("type", "财政电子票据种类编码", "01", { pattern: "[0-9]{2}", maxLength: 2, inputMode: "numeric", hint: "按所签发的财政票据种类填写" }),
   yearField(2017, "year", "票据赋码年份"),
 ], (values) => `${values.regulator}${values.classification}${values.type}${values.year.slice(-2)}${randomSerial(10)}`);
-configure("counterfeit-currency-seizure-receipt", [text("assignedNumber", "办理机构编定的编号", "000001", { maxLength: 48, hint: "公开表式未规定全国统一的编号结构，请按办理机构实际编定内容填写" })], (values) => `假币收缴凭证编号 ${values.assignedNumber}`, false);
-configure("fake-rmb-confiscation-receipt", [text("assignedNumber", "中国人民银行分支机构编定的编号", "000001", { maxLength: 48, hint: "公开表式未规定全国统一的编号结构，请按签发机构实际编定内容填写" })], (values) => `假人民币没收收据编号 ${values.assignedNumber}`, false);
-configure("currency-authentication-application", [text("assignedNumber", "受理机构编定的编号", "000001", { maxLength: 48, hint: "公开表式未规定全国统一的编号结构，请按受理机构实际编定内容填写" })], (values) => `货币真伪鉴定申请书编号 ${values.assignedNumber}`, false);
-configure("currency-authentication-certificate", [text("assignedNumber", "鉴定机构编定的编号", "000001", { maxLength: 48, hint: "公开表式未规定全国统一的编号结构，请按鉴定机构实际编定内容填写" })], (values) => `货币真伪鉴定书编号 ${values.assignedNumber}`, false);
 configure("digital-invoice-number", [
   yearField(2021, "year", "开票年份"),
   provinceNumericField("region", "开票方所在省级税务局"),
@@ -1394,7 +1390,6 @@ configure("water-taking-license", [
   select("waterSource", "主水源类型", "S", [["S", "S · 地表水"], ["G", "G · 地下水"]]),
   yearField(1988, "year", "首次发证年份"),
 ], (values) => `${values.authorityLevel}${values.authorityArea}${values.waterSource}${values.year}${randomSerial(4)}`);
-configure("river-sand-mining-license", [text("assignedNumber", "许可机关编定的证照编号", "000001", { maxLength: 48, hint: "现行电子证照标准规范证照数据项；未检得可统一离线生成的全国编号算法，请按许可机关实际编号填写" })], (values) => `河道采砂许可证编号 ${values.assignedNumber}`, false);
 configure("supervision-engineer", [yearField(2022, "year", "发证年份")], (values) => `${values.year.slice(-2)}10${randomSerial(6)}`);
 
 // 建设

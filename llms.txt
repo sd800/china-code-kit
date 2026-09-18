@@ -1,6 +1,6 @@
 # China Code Kit
 
-> 中国各类号码本地解读/生成工具，提供 123 类中国常用号码的浏览器本地识别、字段解读、规则校验与编码生成。
+> 中国各类号码本地解读/生成工具，提供 118 类中国常用号码的浏览器本地识别、字段解读、规则校验与编码生成。
 
 本网站是纯静态简体中文工具。输入、识别、解读和生成均在浏览器本地完成，不上传、不存储，也不提供官方真伪核验。生成结果只表示公开编码规则和校验关系自洽，不代表号码已获主管机关签发、登记或分配。
 
@@ -163,14 +163,6 @@
 - [代理记账许可证书编号 解析](https://id.songming.org/read/m2/): 当前类型的本地字段解析、编码校验与规则说明。
 - [财政电子票据编码](https://id.songming.org/encode/m3/): 编码规则说明与浏览器本地生成。
 - [财政电子票据编码 解析](https://id.songming.org/read/m3/): 当前类型的本地字段解析、编码校验与规则说明。
-- [假币收缴凭证编号](https://id.songming.org/encode/m5/): 编码规则说明与浏览器本地生成。
-- [假币收缴凭证编号 解析](https://id.songming.org/read/m5/): 当前类型的本地字段解析、编码校验与规则说明。
-- [假人民币没收收据编号](https://id.songming.org/encode/m6/): 编码规则说明与浏览器本地生成。
-- [假人民币没收收据编号 解析](https://id.songming.org/read/m6/): 当前类型的本地字段解析、编码校验与规则说明。
-- [货币真伪鉴定申请书编号](https://id.songming.org/encode/m7/): 编码规则说明与浏览器本地生成。
-- [货币真伪鉴定申请书编号 解析](https://id.songming.org/read/m7/): 当前类型的本地字段解析、编码校验与规则说明。
-- [货币真伪鉴定书编号](https://id.songming.org/encode/m8/): 编码规则说明与浏览器本地生成。
-- [货币真伪鉴定书编号 解析](https://id.songming.org/read/m8/): 当前类型的本地字段解析、编码校验与规则说明。
 - [数字化电子发票号码](https://id.songming.org/encode/m9/): 编码规则说明与浏览器本地生成。
 - [数字化电子发票号码 解析](https://id.songming.org/read/m9/): 当前类型的本地字段解析、编码校验与规则说明。
 - [发票代码](https://id.songming.org/encode/m10/): 编码规则说明与浏览器本地生成。
@@ -213,8 +205,6 @@
 - [放射源编码 解析](https://id.songming.org/read/r13/): 当前类型的本地字段解析、编码校验与规则说明。
 - [取水许可证编号](https://id.songming.org/encode/r15/): 编码规则说明与浏览器本地生成。
 - [取水许可证编号 解析](https://id.songming.org/read/r15/): 当前类型的本地字段解析、编码校验与规则说明。
-- [河道采砂许可证编号](https://id.songming.org/encode/r16/): 编码规则说明与浏览器本地生成。
-- [河道采砂许可证编号 解析](https://id.songming.org/read/r16/): 当前类型的本地字段解析、编码校验与规则说明。
 - [监理工程师（水利工程）注册证书编号](https://id.songming.org/encode/r17/): 编码规则说明与浏览器本地生成。
 - [监理工程师（水利工程）注册证书编号 解析](https://id.songming.org/read/r17/): 当前类型的本地字段解析、编码校验与规则说明。
 

@@ -244,10 +244,6 @@ define("financial-institution-identifier", "金融机构编码为 14 位，由�
 });
 define("bookkeeping-license", "代理记账许可证书编号共 18 位：固定代码 DLJZ、6 位发证机关行政区划代码、4 位发证年份和 4 位发证顺序号。", () => `DLJZ110105${currentYear(2016)}${randomSerial(4)}`);
 define("fiscal-electronic-bill", "财政电子票据编码由 8 位票据代码和 10 位票据号码组成，其中票据代码依次包含监管机构行政区、票据分类、票据种类和赋码年份。", () => `000101${String(currentYear()).slice(-2)}${randomSerial(10)}`);
-define("counterfeit-currency-seizure-receipt", "人民银行公开表式设置“假币收缴凭证编号”字段，但未规定 JBSJ 等全国统一英文前缀或可离线计算的统一编号结构。本页仅规范化显示办理机构实际编定的编号。", () => "假币收缴凭证编号 000001", false);
-define("fake-rmb-confiscation-receipt", "人民银行公开表式设置“假人民币没收收据编号”字段，但未规定 JBRM 等全国统一英文前缀或可离线计算的统一编号结构。本页仅规范化显示签发机构实际编定的编号。", () => "假人民币没收收据编号 000001", false);
-define("currency-authentication-application", "人民银行公开表式设置“货币真伪鉴定申请书编号”字段，但未规定 JDSQ 等全国统一英文前缀或可离线计算的统一编号结构。本页仅规范化显示受理机构实际编定的编号。", () => "货币真伪鉴定申请书编号 000001", false);
-define("currency-authentication-certificate", "人民银行公开表式设置“货币真伪鉴定书编号”字段，但未规定 JDS 等全国统一英文前缀或可离线计算的统一编号结构。本页仅规范化显示鉴定机构实际编定的编号。", () => "货币真伪鉴定书编号 000001", false);
 define("digital-invoice-number", "数字化电子发票号码共 20 位：2 位公历年份后两位、2 位开票方所在省级税务局区域代码、1 位开具渠道等信息和 15 位顺序编码。", () => `${currentYear(2021).slice(-2)}111${randomSerial(15)}`);
 define("invoice-code", "发票代码分为 12 位普通发票分类代码、12 位增值税发票代码和 10 位增值税发票历史代码。不同结构分别编入税务地区、年份、行业或票种、印制批次、文字版本、联次及金额版本等字段。", () => `11100${currentYear(2004).slice(-2)}10001`);
 
@@ -270,7 +266,6 @@ define("discharge-outlet", "排放口代码由固定污染源代码、D、废气
 define("pollutant-discharge-license", "排污许可证编号由 18 位责任单位代码、3 位固定场所顺序码和 1 位赋码机关特别标识组成。特别标识在国家赋码时使用 P，在地方赋码时使用 L。", () => fixedPollutantSource());
 define("radioactive-source", "编码共 12 位，依次表示国内生产单位或生产国家、出厂年份、核素代码、5 位产品序列号和出厂时放射源类别。", () => `04${String(currentYear()).slice(-2)}CS${randomSerial(5)}3`);
 define("water-taking-license", "取水许可证编号由 1 位发证机关级别代码、6 位发证机关所在地行政区划代码、1 位主水源类型代码、4 位首次发证年份和至少 4 位顺序号组成。", () => `D110105S${currentYear(1988)}${randomSerial(4)}`);
-define("river-sand-mining-license", "SL/T 816.2—2025 规范河道采砂许可证电子证照数据项。目前未检得可统一离线计算的全国编号算法，本页不虚构 HDC 前缀，仅规范化显示许可机关实际编定的证照编号。", () => "河道采砂许可证编号 000001", false);
 define("supervision-engineer", "监理工程师（水利工程）注册证书编号共 10 位：前 2 位为发证年份后两位，第 3—4 位为水利部注册固定代码 10，第 5—10 位为 000001—999999 的证书核发顺序号。", () => `${currentYear(2022).slice(-2)}10${randomSerial(6)}`);
 
 // 建设

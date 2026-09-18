@@ -11,7 +11,6 @@ coverage/
 *.tsbuildinfo
 *.log
 development/sidenote/
-CHANGELOG.md
 
 # 操作系统文件
 .DS_Store

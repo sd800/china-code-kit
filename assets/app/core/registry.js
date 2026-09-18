@@ -1570,10 +1570,6 @@ register("financial-institution-identifier", /^([A-HJ-NP-Z1-9])(\d)(\d{4})([A-Z0
     note: "按中国人民银行《金融机构编码规范》的 6 段、14 位结构和 Luhn Mod-10 校验规则解读。",
   };
 });
-register("counterfeit-currency-seizure-receipt", /^假币收缴凭证(?:编号)?([0-9A-Z\u3400-\u9fff]{1,48})号?$/, (match) => ({ standard: `假币收缴凭证编号 ${removeFinalHao(match[1])}`, fields: [{ label: "办理机构编定的编号", value: removeFinalHao(match[1]), wide: true }], note: "公开表式未规定 JBSJ 等全国统一英文前缀或可离线核验的统一编号算法。" }));
-register("fake-rmb-confiscation-receipt", /^假人民币没收收据(?:编号)?([0-9A-Z\u3400-\u9fff]{1,48})号?$/, (match) => ({ standard: `假人民币没收收据编号 ${removeFinalHao(match[1])}`, fields: [{ label: "中国人民银行分支机构编定的编号", value: removeFinalHao(match[1]), wide: true }], note: "公开表式未规定 JBRM 等全国统一英文前缀或可离线核验的统一编号算法。" }));
-register("currency-authentication-application", /^货币真伪鉴定申请书(?:编号)?([0-9A-Z\u3400-\u9fff]{1,48})号?$/, (match) => ({ standard: `货币真伪鉴定申请书编号 ${removeFinalHao(match[1])}`, fields: [{ label: "受理机构编定的编号", value: removeFinalHao(match[1]), wide: true }], note: "公开表式未规定 JDSQ 等全国统一英文前缀或可离线核验的统一编号算法。" }));
-register("currency-authentication-certificate", /^货币真伪鉴定书(?:编号)?([0-9A-Z\u3400-\u9fff]{1,48})号?$/, (match) => ({ standard: `货币真伪鉴定书编号 ${removeFinalHao(match[1])}`, fields: [{ label: "鉴定机构编定的编号", value: removeFinalHao(match[1]), wide: true }], note: "公开表式未规定 JDS 等全国统一英文前缀或可离线核验的统一编号算法。" }));
 register("digital-invoice-number", /^(\d{2})(\d{2})(\d)(\d{15})$/, (match, value, context) => {
   const region = applicationRegionName(match[2], context);
   if (region === "未收录的行政区划" || Number(`20${match[1]}`) < 2021) return null;
@@ -1844,7 +1840,6 @@ register("water-taking-license", new RegExp(`^([ABCD])(${PROVINCE_CODE_PATTERN}\
   ],
   note: "编号在延续换证或主体信息变更时保持不变；顺序号超过 4 位时可直接加位。",
 }));
-register("river-sand-mining-license", /^河道采砂许可证(?:编号)?([0-9A-Z\u3400-\u9fff]{1,48})号?$/, (match) => ({ standard: `河道采砂许可证编号 ${removeFinalHao(match[1])}`, fields: [{ label: "许可机关编定的证照编号", value: removeFinalHao(match[1]), wide: true }], note: "SL/T 816.2—2025 规范电子证照数据项；未检得可统一离线核验的全国编号算法，因而不推断内部字段。" }));
 register("construction-permit", new RegExp(`^(${PROVINCE_CODE_PATTERN}\\d{4})(\\d{8})(\\d{2})(0[12])$`), (match, value, context) => {
   const issueDate = parseFullDate(match[2], { minYear: 1999 });
   return {
