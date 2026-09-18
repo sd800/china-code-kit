@@ -1,5 +1,5 @@
 {
-  "version": "deca115d007e",
+  "version": "b267c0ee1333",
   "assets": [
     "./index.html",
     "./index/index.html",
@@ -1007,10 +1007,10 @@
     "./assets/app/web/chunks/chunk-Y2RH4OKJ.js",
     "./assets/app/web/chunks/data-service-47ECLZVL.js",
     "./assets/app/web/chunks/generator-telephone-Q4GBBCWM.js",
-    "./assets/app/web/chunks/interpreter-3FH42UAJ.js",
-    "./assets/app/web/chunks/interpreter-D5VXLMVE.js",
-    "./assets/app/web/chunks/read-engine-QS72Q4R4.js",
-    "./assets/app/web/chunks/read-engine-W5FJHJ2Z.js",
+    "./assets/app/web/chunks/interpreter-2WIL5J6H.js",
+    "./assets/app/web/chunks/interpreter-NURCQHQ3.js",
+    "./assets/app/web/chunks/read-engine-2EDU6DAQ.js",
+    "./assets/app/web/chunks/read-engine-CGTMKNDN.js",
     "./assets/app/web/chunks/telegraph-result-BTHMPT3H.js",
     "./assets/app/web/chunks/vehicle-plates-AKBJMA2P.js",
     "./assets/app/web/main.js",
@@ -1843,15 +1843,15 @@
     "./assets/app/web/chunks/chunk-Y2RH4OKJ.js",
     "./assets/app/web/chunks/data-service-47ECLZVL.js",
     "./assets/app/web/chunks/generator-telephone-Q4GBBCWM.js",
-    "./assets/app/web/chunks/interpreter-D5VXLMVE.js",
-    "./assets/app/web/chunks/read-engine-QS72Q4R4.js",
+    "./assets/app/web/chunks/interpreter-NURCQHQ3.js",
+    "./assets/app/web/chunks/read-engine-2EDU6DAQ.js",
     "./assets/app/web/chunks/telegraph-result-BTHMPT3H.js",
     "./assets/app/web/chunks/vehicle-plates-AKBJMA2P.js",
     "./assets/app/web/main.js",
     "./assets/app/web/read-page.js"
   ],
   "webPreviousAssets": [
-    "./assets/app/web/chunks/interpreter-3FH42UAJ.js",
-    "./assets/app/web/chunks/read-engine-W5FJHJ2Z.js"
+    "./assets/app/web/chunks/interpreter-2WIL5J6H.js",
+    "./assets/app/web/chunks/read-engine-CGTMKNDN.js"
   ]
 }

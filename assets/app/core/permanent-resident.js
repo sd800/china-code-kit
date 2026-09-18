@@ -23,11 +23,11 @@ export function matchesPermanentResidentLegacy(number) {
 }
 
 /**
+ * 2023 版永居证与直接采用该号码的其他业务编号必须共享同一套校验。
  * @param {string} number
  * @param {InterpreterContext} context
- * @returns {Promise<Interpretation>}
  */
-export async function interpretPermanentResident2023(number, context) {
+export async function inspectPermanentResident2023(number, context) {
   const applicationCode = number.slice(1, 3);
   const countryCode = number.slice(3, 6);
   const date = parseFullDate(number.slice(6, 14));
@@ -48,24 +48,49 @@ export async function interpretPermanentResident2023(number, context) {
   if (!validSequence) notes.unshift("新版永居证顺序码应从 001 开始，不能为 000。");
 
   return {
-    normalized: number,
-    typeId: "permanent-resident-2023",
-    title: PERMANENT_RESIDENT_TITLE,
-    tone: hardFailure ? "invalid" : warning ? "warning" : "valid",
-    status: hardFailure ? "编码校验未通过" : warning ? "编码通过，申领地需核对" : "编码结构与校验通过",
+    applicationCode,
+    countryCode,
+    date,
+    sequence,
+    checksum,
+    application,
+    country,
+    validApplicationPrefix,
+    validSequence,
+    hardFailure,
+    warning,
     fields: [
       { label: "版本", value: "2023 版（18 位，俗称“五星卡”）" },
-      { label: "首次申领地", value: application.display, tone: validApplicationPrefix ? undefined : "invalid" },
+      { label: "首次申领地", value: application.display, tone: validApplicationPrefix ? undefined : /** @type {const} */ ("invalid") },
       {
         label: "国籍代码与名称",
         value: country.known ? `${country.numeric} · ${country.name}（${country.alpha3}）` : `${countryCode} · 未知代码`,
-        tone: country.known ? undefined : "invalid",
+        tone: country.known ? undefined : /** @type {const} */ ("invalid"),
       },
-      { label: "出生日期", value: date.value, tone: date.valid ? undefined : "invalid" },
+      { label: "出生日期", value: date.value, tone: date.valid ? undefined : /** @type {const} */ ("invalid") },
       { label: "性别", value: sexFromSequence(sequence) },
-      { label: "校验结果", value: checksum.value, tone: checksum.valid ? "valid" : "invalid" },
+      { label: "校验结果", value: checksum.value, tone: checksum.valid ? /** @type {const} */ ("valid") : /** @type {const} */ ("invalid") },
     ],
     notes,
+  };
+}
+
+/**
+ * @param {string} number
+ * @param {InterpreterContext} context
+ * @returns {Promise<Interpretation>}
+ */
+export async function interpretPermanentResident2023(number, context) {
+  const details = await inspectPermanentResident2023(number, context);
+
+  return {
+    normalized: number,
+    typeId: "permanent-resident-2023",
+    title: PERMANENT_RESIDENT_TITLE,
+    tone: details.hardFailure ? "invalid" : details.warning ? "warning" : "valid",
+    status: details.hardFailure ? "编码校验未通过" : details.warning ? "编码通过，申领地需核对" : "编码结构与校验通过",
+    fields: details.fields,
+    notes: details.notes,
   };
 }
 

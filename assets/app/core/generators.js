@@ -219,7 +219,7 @@ define("trademark-registration", "商标注册号采用 7—9 位注册顺序数
 
 // 人力资源和社会保障
 define("foreigner-social-security", "使用护照或 2004/2017 版永居证件时，外国人社会保障号码由 3 位国家或地区代码、1 位预留位和最多 14 位有效证件号码组成。使用 2023 版外国人永久居留身份证时，直接采用该证件的 18 位号码。", () => "DEU0G0123456", false);
-define("vocational-skill-certificate", "职业技能等级证书编码由评价机构类别、12 位机构与站点代码、2 位年份、1 位技能等级和 6 位序列码组成。", () => `S${randomSerial(12)}${currentYear2()}3${randomSerial(6)}`);
+define("vocational-skill-certificate", "职业技能等级证书编码由 1 位评价机构类别、4 位评价机构代码、2 位评价机构（站点）所在地省级代码、6 位评价机构（站点）序列码、2 位证书核发年份、1 位职业技能等级和 6 位证书序列码组成。评价机构代码 0000 表示省级人力资源社会保障部门备案，0001–9999 表示人力资源社会保障部备案。", () => `S000011000001${currentYear2()}3${randomSerial(6)}`);
 
 // 文化和旅游
 define("travel-agency-license", "许可证编号由 L、许可地区拼音字母代码、可选的 CJ（出境旅游）或 WZ（外商投资）标识和 5 位序号组成。一般旅行社示例为 L-BJ00001。", () => `L-BJ${randomSerial(5)}`);

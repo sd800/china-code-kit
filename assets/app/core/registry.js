@@ -3,6 +3,8 @@ import { CN_CLASSES, CN_REGIONS, LEGACY_BOOK_CLASSES, cnPublicationMedium } from
 import { lookupProvinceAlpha, lookupProvinceChineseName, lookupProvinceNumeric, PROVINCE_CODES } from "./provinces.js";
 import { checkMod112, parseFullDate, sexFromSequence } from "./shared.js";
 import { checkFinancialInstitutionCode, checkIsbn10, checkIssn, checkMod10, checkMod1110, checkOrganizationCode, checkPatentApplication, checkSpecialEquipmentCode, checkUnifiedSocialCredit, checkVin, formatIsbn, yearLooksValid } from "./standards.js";
+import { inspectPermanentResident2023 } from "./permanent-resident.js";
+import { interpretCitizen15, interpretCitizen18 } from "./citizen.js";
 import {
   isVehiclePlate2002Authority,
   isVehiclePlateConsulateProvince,
@@ -34,7 +36,7 @@ const COURT_PREFIX_TO_OFFICIAL = new Map(PROVINCE_CODES
 const COURT_PREFIX_PATTERN = [...COURT_PREFIX_TO_OFFICIAL.keys()].sort((left, right) => right.length - left.length).join("|");
 const USCC_BODY = "[0-9ABCDEFGHJKLMNPQRTUWXY]";
 const CHECKSUM_TYPE_IDS = new Set([
-  "china-standard-book-number", "isbn", "issn", "student-registration-number", "school-personnel-base-identifier", "unified-social-credit-identifier", "organization-identifier", "food-production-license", "food-operation-license", "foreigner-social-security", "patent-document", "vin", "pollutant-unit", "stationary-source", "pollutant-discharge-license",
+  "china-standard-book-number", "isbn", "issn", "student-registration-number", "school-personnel-base-identifier", "unified-social-credit-identifier", "organization-identifier", "food-production-license", "food-operation-license", "foreigner-social-security", "patent-document", "vin", "pollutant-unit", "stationary-source", "production-facility", "pollution-treatment-facility", "discharge-outlet", "pollutant-discharge-license",
   "financial-institution-identifier",
 ]);
 
@@ -110,6 +112,16 @@ const FOOD_BUSINESS_TYPES = new Map([["1", "食品销售经营者"], ["2", "餐�
 const PREPACKAGED_BUSINESS_TYPES = new Map([["1", "批发"], ["2", "零售"]]);
 const SKILL_EVALUATOR_TYPES = new Map([["Y", "用人单位"], ["S", "社会培训评价组织"]]);
 const SKILL_LEVELS = new Map([["1", "一级 / 高级技师"], ["2", "二级 / 技师"], ["3", "三级 / 高级工"], ["4", "四级 / 中级工"], ["5", "五级 / 初级工"]]);
+const SKILL_EVALUATION_PROVINCES = new Map([
+  ...PROVINCE_CODES
+    .filter((province) => Number(province.numeric.slice(0, 2)) <= 65)
+    .map((province) => /** @type {[string, string]} */ ([province.numeric.slice(0, 2), province.name])),
+  ["66", "新疆生产建设兵团"],
+  ...PROVINCE_CODES
+    .filter((province) => [71, 81, 82].includes(Number(province.numeric.slice(0, 2))))
+    .map((province) => /** @type {[string, string]} */ ([province.numeric.slice(0, 2), province.name])),
+]);
+const SKILL_EVALUATION_PROVINCE_PATTERN = `(?:${[...SKILL_EVALUATION_PROVINCES.keys()].join("|")})`;
 const PATENT_TYPES = new Map([["1", "发明专利"], ["2", "实用新型"], ["3", "外观设计"], ["8", "进入中国国家阶段的发明"], ["9", "进入中国国家阶段的实用新型"]]);
 const VIN_REGIONS = new Map([["1", "美国"], ["2", "加拿大"], ["3", "墨西哥"], ["4", "美国"], ["5", "美国"], ["J", "日本"], ["K", "韩国"], ["L", "中国"], ["M", "印度"], ["S", "英国"], ["V", "法国或西班牙"], ["W", "德国"], ["X", "欧洲其他地区"], ["Y", "瑞典或芬兰"], ["Z", "意大利"]]);
 const VIN_YEAR_SEQUENCE = "ABCDEFGHJKLMNPRSTVWXY123456789";
@@ -245,6 +257,8 @@ function courtNumericCodeFitsRules(numericCode) {
  * @property {string} [title]
  * @property {Array<{ label: string, value: string, tone?: "valid" | "invalid" | "warning", wide?: boolean }>} [fields]
  * @property {boolean} [valid]
+ * @property {"valid" | "invalid" | "warning"} [tone]
+ * @property {boolean} [omitValidationField]
  * @property {string} [validLabel]
  * @property {string} [invalidLabel]
  * @property {string} [note]
@@ -411,9 +425,30 @@ const UNDERGRADUATE_MAJOR_MARKERS = new Map([
  * @param {InterpreterContext} context
  * @param {{ g: string, j: string, gRegionLabel: string, jRegionLabel: string, note: string }} wording
  */
-function educationPersonCode(value, context, wording) {
+async function educationPersonCode(value, context, wording) {
   const prefix = value[0];
   const body = value.slice(1);
+  if (prefix === "G") {
+    const citizen = await interpretCitizen18(body, context);
+    return {
+      standard: value,
+      valid: citizen.tone !== "invalid",
+      tone: citizen.tone,
+      validLabel: citizen.status,
+      invalidLabel: citizen.status,
+      omitValidationField: true,
+      fields: [
+        { label: "编码类型", value: wording.g },
+        { label: "公民身份号码", value: body, wide: true },
+        ...citizen.fields.map((field) => ({
+          ...field,
+          label: field.label === "行政区划" ? wording.gRegionLabel : field.label,
+        })),
+      ],
+      note: [wording.note, ...citizen.notes].filter(Boolean).join(" "),
+    };
+  }
+
   const region = context.regions.lookupArea(body.slice(0, 6));
   const birth = parseFullDate(body.slice(6, 14));
   const sequence = body.slice(14, 17);
@@ -422,9 +457,8 @@ function educationPersonCode(value, context, wording) {
     standard: value,
     valid,
     fields: [
-      { label: "编码类型", value: prefix === "G" ? wording.g : wording.j },
-      ...(prefix === "G" ? [{ label: "公民身份号码", value: body, wide: true }] : []),
-      { label: prefix === "G" ? wording.gRegionLabel : wording.jRegionLabel, value: region.display },
+      { label: "编码类型", value: wording.j },
+      { label: wording.jRegionLabel, value: region.display },
       { label: "出生日期", value: birth.value },
       { label: "顺序码", value: sequence },
       { label: "性别", value: sexFromSequence(sequence) },
@@ -1064,11 +1098,44 @@ register("foreigner-social-security", /^([A-Z]{3})(\d)([A-Z0-9]{1,14})$/, async 
   return { standard: match[0], fields: [{ label: "国家或地区代码", value: `${match[1]} - ${country.name}` }, { label: "预留位", value: match[2] === "0" ? "0 - 默认" : `${match[2]} - 特殊情况代码` }, { label: "有效证件号码", value: match[3] }], note: "有效证件号码应为护照号码，或 2004/2017 版外国人永久居留证件号码的第 4—15 位；号码不足 18 位时不补位。" };
 });
 register("foreigner-social-security", /^(9\d{16}[\dX])$/, async (match, value, context) => {
-  const country = await context.getCountry(match[1].slice(3, 6));
-  const valid = country.known && match[1].slice(14, 17) !== "000" && checkMod112(match[1]);
-  return { standard: match[1], valid, fields: [{ label: "编码依据", value: "2023 版外国人永久居留身份证号码" }, { label: "国籍代码与名称", value: `${match[1].slice(3, 6)} - ${country.name}` }, { label: "校验码", value: match[1].at(-1) ?? "" }], note: "持 2023 版外国人永久居留身份证办理社会保险登记时，以该证件 18 位号码直接作为社会保障号码。" };
+  const permanent = await inspectPermanentResident2023(match[1], context);
+  const tone = permanent.hardFailure ? "invalid" : permanent.warning ? "warning" : "valid";
+  const status = permanent.hardFailure
+    ? "编码校验未通过"
+    : permanent.warning
+      ? "编码通过，申领地需核对"
+      : "编码结构与校验通过";
+  return {
+    standard: match[1],
+    valid: !permanent.hardFailure,
+    tone,
+    validLabel: status,
+    invalidLabel: status,
+    omitValidationField: true,
+    fields: [
+      { label: "编码依据", value: "2023 版外国人永久居留身份证号码", wide: true },
+      ...permanent.fields,
+    ],
+    note: [
+      "持 2023 版外国人永久居留身份证办理社会保险登记时，以该证件 18 位号码直接作为社会保障号码。",
+      ...permanent.notes,
+    ].filter(Boolean).join(" "),
+  };
 });
-register("vocational-skill-certificate", /^([SY])(\d{12})(\d{2})([1-5])(\d{6})$/, (match) => ({ standard: match[0], fields: [{ label: "评价机构类别", value: describeCode(match[1], SKILL_EVALUATOR_TYPES) }, { label: "评价机构备案与站点代码", value: match[2] }, { label: "证书核发年份", value: `20${match[3]}` }, { label: "职业技能等级", value: describeCode(match[4], SKILL_LEVELS) }, { label: "证书序列码", value: match[5] }] }));
+register("vocational-skill-certificate", new RegExp(`^([SY])(\\d{4})(${SKILL_EVALUATION_PROVINCE_PATTERN})(\\d{6})(\\d{2})([1-5])(\\d{6})$`), (match) => ({
+  standard: match[0],
+  valid: yearLooksValid(`20${match[5]}`, 2019) && match[7] !== "000000",
+  fields: [
+    { label: "评价机构类别", value: describeCode(match[1], SKILL_EVALUATOR_TYPES) },
+    { label: "备案管理部门", value: match[2] === "0000" ? "省级人力资源社会保障部门" : "人力资源社会保障部", wide: true },
+    { label: "评价机构代码", value: match[2] },
+    { label: "评价机构（站点）所在地", value: SKILL_EVALUATION_PROVINCES.get(match[3]) ?? match[3], wide: true },
+    { label: "评价机构（站点）序列码", value: match[4] },
+    { label: "证书核发年份", value: `20${match[5]}` },
+    { label: "职业技能等级", value: describeCode(match[6], SKILL_LEVELS) },
+    { label: "证书序列码", value: match[7] },
+  ],
+}));
 
 register("patent-document", /^(CN|ZL)?(\d{4})([12389])(\d{7})([\dX])$/, (match) => {
   const compact = `${match[2]}${match[3]}${match[4]}${match[5]}`;
@@ -1741,9 +1808,9 @@ register("pollutant-unit", /^HB(\d{6})([1-5])000((?!00000)\d{5})([A-HJ-NP-Z])$/,
 const stationaryPattern = new RegExp(`^([159Y][1239]${USCC_BODY}{16})((?!000)\\d{3})([LP])$`);
 register("stationary-source", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "排污单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
 register("pollutant-discharge-license", stationaryPattern, (match, value, context) => ({ standard: match[0], valid: checkUnifiedSocialCredit(match[1]), fields: [{ label: "责任单位代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "固定场所顺序码", value: match[2] }, { label: "赋码机关特别标识", value: match[3] === "P" ? "P - 国家赋码" : "L - 省、市、区县级赋码" }] }));
-register("production-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])MF((?!0000)\\d{4})$`), (match, value, context) => ({ standard: `${match[1]}-MF-${match[2]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "设施标识", value: "MF - 生产设施" }, { label: "设施流水号", value: match[2] }] }));
-register("pollution-treatment-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])T([AWNS])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-T${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: describeCode(match[2], new Map([["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])) }, { label: "治理设施流水号", value: match[3] }] }));
-register("discharge-outlet", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])D([AW])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-D${match[2]}-${match[3]}`, fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: match[2] === "A" ? "A - 废气" : "W - 废水" }, { label: "排放口流水号", value: match[3] }] }));
+register("production-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])MF((?!0000)\\d{4})$`), (match, value, context) => ({ standard: `${match[1]}-MF-${match[2]}`, valid: checkUnifiedSocialCredit(match[1].slice(0, 18)), fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "设施标识", value: "MF - 生产设施" }, { label: "设施流水号", value: match[2] }] }));
+register("pollution-treatment-facility", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])T([AWNS])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-T${match[2]}-${match[3]}`, valid: checkUnifiedSocialCredit(match[1].slice(0, 18)), fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: describeCode(match[2], new Map([["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])) }, { label: "治理设施流水号", value: match[3] }] }));
+register("discharge-outlet", new RegExp(`^([159Y][1239]${USCC_BODY}{16}(?!000)\\d{3}[LP])D([AW])((?!000)\\d{3})$`), (match, value, context) => ({ standard: `${match[1]}-D${match[2]}-${match[3]}`, valid: checkUnifiedSocialCredit(match[1].slice(0, 18)), fields: [{ label: "固定污染源代码", value: match[1] }, { label: "登记管理机关行政区划码", value: usccRegistrationRegionName(match[1].slice(2, 8), context) }, { label: "环境要素", value: match[2] === "A" ? "A - 废气" : "W - 废水" }, { label: "排放口流水号", value: match[3] }] }));
 register("radioactive-source", /^([0-9]{2}|[A-Z]{2})(\d{2}|NN)([0-9A-Z]{2})(\d{5})([1-5N])$/, async (match, value, context) => {
   const domestic = /^\d{2}$/.test(match[1]);
   const country = !domestic && match[1] !== "ZZ" && context.getCountryAlpha2 ? await context.getCountryAlpha2(match[1]) : null;
@@ -1984,7 +2051,30 @@ register("health-organization", /^([0-9A-Z]{8})([0-9X])(\d{6})(\d{2})([A-HJ-Z]\d
     note: "按 WS 218—2002 的 9+6+2+4+1 分段结构解读。",
   };
 });
-register("physician-qualification", /^(\d{4})(\d{2})([1-4X])([1-4])(\d{15}|\d{17}[\dX])$/, (match, value, context) => ({ standard: match[0], valid: yearLooksValid(match[1], 1999), fields: [{ label: "资格取得年份", value: match[1] }, { label: "省级地区代码", value: provinceName(match[2], context) }, { label: "医师级别代码", value: describeCode(match[3], PHYSICIAN_LEVELS) }, { label: "医师类别代码", value: describeCode(match[4], PHYSICIAN_CATEGORIES) }, { label: "身份号码部分", value: match[5] }] }));
+register("physician-qualification", /^(\d{4})(\d{2})([1-4X])([1-4])(\d{15}|\d{17}[\dX])$/, async (match, value, context) => {
+  const identityNumber = match[5];
+  const identity = identityNumber.length === 18
+    ? await interpretCitizen18(identityNumber, context)
+    : await interpretCitizen15(identityNumber, context);
+  const valid = yearLooksValid(match[1], 1999) && identity.tone !== "invalid";
+  return {
+    standard: match[0],
+    valid,
+    tone: valid ? identity.tone : "invalid",
+    fields: [
+      { label: "资格取得年份", value: match[1] },
+      { label: "省级地区代码", value: provinceName(match[2], context) },
+      { label: "医师级别代码", value: describeCode(match[3], PHYSICIAN_LEVELS) },
+      { label: "医师类别代码", value: describeCode(match[4], PHYSICIAN_CATEGORIES) },
+      { label: "公民身份号码", value: identityNumber, wide: true },
+      ...identity.fields.map((field) => ({
+        ...field,
+        label: field.label === "行政区划" ? "身份号码行政区划" : field.label,
+      })),
+    ],
+    note: identity.notes.filter(Boolean).join(" "),
+  };
+});
 register("physician-practice", new RegExp(`^([125])(10|20|30|4[0-9])(${PROVINCE_CODE_PATTERN}\\d{4})(\\d{6})$`), (match, value, context) => {
   const category = PHYSICIAN_PRACTICE_CATEGORIES.get(match[2]);
   if (!category || (match[1] === "5" && !match[2].startsWith("4"))) return null;
@@ -2238,7 +2328,7 @@ export async function interpretGeneralNumbers(value, context, typeId) {
       if (!details) continue;
       const hasValidation = typeof details.valid === "boolean";
       const isChecksum = CHECKSUM_TYPE_IDS.has(id);
-      const tone = hasValidation ? (details.valid ? "valid" : "invalid") : "warning";
+      const tone = details.tone ?? (hasValidation ? (details.valid ? "valid" : "invalid") : "warning");
       const status = hasValidation
         ? details.valid
           ? details.validLabel ?? (isChecksum ? "编码结构与校验通过" : "编码结构符合")
@@ -2249,7 +2339,9 @@ export async function interpretGeneralNumbers(value, context, typeId) {
         ...(details.alternateStandards ?? []),
         ...(details.fields ?? []),
       ]);
-      if (hasValidation) fields.push({ label: isChecksum ? "校验结果" : "结构检查", value: details.valid ? "通过" : "未通过", tone });
+      if (hasValidation && !details.omitValidationField) {
+        fields.push({ label: isChecksum ? "校验结果" : "结构检查", value: details.valid ? "通过" : "未通过", tone });
+      }
       results.push({
         normalized: details.standard,
         typeId: id,

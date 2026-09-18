@@ -1,4 +1,5 @@
 import { PROVINCE_CODES } from "./provinces.js";
+import { APPLICATION_PROVINCE_CODES } from "./regions.js";
 import { createTelegraphCodebook } from "./telegraph-codebook.js";
 import { TELEGRAPH_CHARACTERS } from "../../data/chinese-telegraph/mainland.js";
 import { PUBLICATION_CLASS_GROUPS, CN_CLASS_OPTIONS_BY_GROUP, CN_REGION_PROVINCES, CN_REGION_OPTIONS_BY_PROVINCE, LEGACY_BOOK_CLASS_OPTIONS, cnSequenceRange } from "./publication-codes.js";
@@ -9,7 +10,7 @@ import {
 } from "./court-case-types.js";
 import { SCHOOL_IDENTIFIER_CATEGORY_OPTIONS } from "./education-codes.js";
 import { calculateIcao731, calculateMod112, checkMod112, compactNumber, parseFullDate } from "./shared.js";
-import { calculateFinancialInstitutionCheck, calculateMod1110, calculateOrganizationCodeCheck, calculateSpecialEquipmentCheck, formatIsbn } from "./standards.js";
+import { calculateFinancialInstitutionCheck, calculateMod1110, calculateOrganizationCodeCheck, calculateSpecialEquipmentCheck, checkUnifiedSocialCredit, formatIsbn } from "./standards.js";
 import { RADIOACTIVE_DOMESTIC_PRODUCERS, RADIOACTIVE_NUCLIDES, RADIOACTIVE_SOURCE_CATEGORIES } from "./radioactive-source.js";
 import {
   VEHICLE_PLATE_2026_ENERGY_LETTERS,
@@ -156,9 +157,57 @@ function citizenIdentityError(raw, allowLegacy = false) {
   return checkMod112(value) ? "" : "公民身份号码的校验码不正确，请核对输入。";
 }
 
+/** @param {string} raw */
+function permanentResident2023Error(raw) {
+  const value = compactNumber(raw).toUpperCase();
+  if (!/^9\d{16}[\dX]$/.test(value)) return "请输入完整的 18 位 2023 版外国人永久居留身份证号码。";
+  if (!APPLICATION_PROVINCE_CODES.has(value.slice(1, 3))) return "首次申领地省级代码不符合编码规则。";
+  if (!parseFullDate(value.slice(6, 14)).valid || value.slice(14, 17) === "000") {
+    return "号码中的出生日期或顺序码不符合编码规则。";
+  }
+  return checkMod112(value) ? "" : "号码的校验码不正确，请核对输入。";
+}
+
+/** @param {string} raw */
+function verifiedPermanentResident2023(raw) {
+  const error = permanentResident2023Error(raw);
+  if (error) throw new Error(error);
+  return compactNumber(raw).toUpperCase();
+}
+
 /** @param {string} raw @param {boolean} [allowLegacy] */
 function verifiedCitizenIdentity(raw, allowLegacy = false) {
   const error = citizenIdentityError(raw, allowLegacy);
+  if (error) throw new Error(error);
+  return compactNumber(raw).toUpperCase();
+}
+
+/** @param {string} raw */
+function unifiedSocialCreditError(raw) {
+  const value = compactNumber(raw).toUpperCase();
+  if (!/^[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}$/.test(value)) return "请输入完整的 18 位统一社会信用代码。";
+  return checkUnifiedSocialCredit(value) ? "" : "统一社会信用代码的本体代码或校验码不正确。";
+}
+
+/** @param {string} raw */
+function verifiedUnifiedSocialCredit(raw) {
+  const error = unifiedSocialCreditError(raw);
+  if (error) throw new Error(error);
+  return compactNumber(raw).toUpperCase();
+}
+
+/** @param {string} raw */
+function fixedPollutantSourceError(raw) {
+  const value = compactNumber(raw).toUpperCase();
+  if (!/^[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)\d{3}[LP]$/.test(value)) {
+    return "请输入完整的 22 位固定污染源代码。";
+  }
+  return unifiedSocialCreditError(value.slice(0, 18));
+}
+
+/** @param {string} raw */
+function verifiedFixedPollutantSource(raw) {
+  const error = fixedPollutantSourceError(raw);
   if (error) throw new Error(error);
   return compactNumber(raw).toUpperCase();
 }
@@ -312,6 +361,16 @@ const MAINLAND_ID_PREFIX_OPTIONS = acceptedProvinceCodes
 const SPECIAL_EQUIPMENT_AUTHORITY_OPTIONS = [
   ["10", "10 · 市场监管总局"],
   ...MAINLAND_ID_PREFIX_OPTIONS,
+];
+/** @type {Array<[string, string]>} */
+const SKILL_EVALUATION_PROVINCE_OPTIONS = [
+  ...PROVINCE_CODES
+    .filter((province) => Number(province.numeric.slice(0, 2)) <= 65)
+    .map((province) => /** @type {[string, string]} */ ([province.numeric.slice(0, 2), `${province.numeric.slice(0, 2)} · ${province.name}`])),
+  ["66", "66 · 新疆生产建设兵团"],
+  ...PROVINCE_CODES
+    .filter((province) => [71, 81, 82].includes(Number(province.numeric.slice(0, 2))))
+    .map((province) => /** @type {[string, string]} */ ([province.numeric.slice(0, 2), `${province.numeric.slice(0, 2)} · ${province.name}`])),
 ];
 
 /** @type {Array<[string, string]>} */
@@ -693,7 +752,7 @@ function embeddedCitizenIdentity(values, allowLegacy = false) {
 
 /** @param {Record<string, string>} values */
 function stationarySource(values) {
-  return `${compactNumber(values.uscc)}${randomSerial(3)}${values.specialMark}`;
+  return `${verifiedUnifiedSocialCredit(values.uscc)}${randomSerial(3)}${values.specialMark}`;
 }
 
 // 跨类型共用字段与编排函数
@@ -1009,9 +1068,22 @@ configure("foreigner-social-security", [
   { id: "country", label: "国家或地区", defaultValue: "DEU", type: "country-alpha3", when: { field: "basis", values: ["document"] } },
   select("reserved", "预留位", "0", [...DIGITS].map((digit) => [digit, digit === "0" ? "0 · 默认" : `${digit} · 特殊情况`]), { when: { field: "basis", values: ["document"] } }),
   text("documentNumber", "有效证件号码", "G0123456", { pattern: "[0-9A-Za-z]{1,14}", maxLength: 14, hint: "护照须保留全部字母和数字；旧版永居证填写第 4—15 位", when: { field: "basis", values: ["document"] } }),
-  text("permanentNumber", "2023 版永居身份证号码", "932682198501010017", { pattern: "9[0-9]{16}[0-9Xx]", maxLength: 18, hint: "该 18 位号码将直接作为社会保障号码", when: { field: "basis", values: ["permanent2023"] } }),
-], (values) => values.basis === "permanent2023" ? compactNumber(values.permanentNumber) : `${values.country}${values.reserved}${compactNumber(values.documentNumber)}`, false);
-configure("vocational-skill-certificate", [select("evaluator", "评价机构类别", "S", [["S", "社会培训评价组织"], ["Y", "用人单位"]]), text("institution", "评价机构备案与站点代码", "110000000001", { pattern: "[0-9]{12}", maxLength: 12 }), yearField(2000, "year", "证书核发年份"), select("level", "职业技能等级", "3", [["1", "一级 / 高级技师"], ["2", "二级 / 技师"], ["3", "三级 / 高级工"], ["4", "四级 / 中级工"], ["5", "五级 / 初级工"]])], (values) => `${values.evaluator}${values.institution}${values.year.slice(-2)}${values.level}${randomSerial(6)}`);
+  text("permanentNumber", "2023 版永居身份证号码", "932682198501010017", { pattern: "9[0-9]{16}[0-9Xx]", maxLength: 18, hint: "该 18 位号码将直接作为社会保障号码", validate: permanentResident2023Error, when: { field: "basis", values: ["permanent2023"] } }),
+], (values) => values.basis === "permanent2023" ? verifiedPermanentResident2023(values.permanentNumber) : `${values.country}${values.reserved}${compactNumber(values.documentNumber)}`, false);
+configure("vocational-skill-certificate", [
+  select("evaluator", "评价机构类别", "S", [["S", "社会培训评价组织"], ["Y", "用人单位"]]),
+  radio("filingAuthority", "备案管理部门", "provincial", [["provincial", "省级人力资源社会保障部门"], ["national", "人力资源社会保障部"]]),
+  select("provincialInstitutionCode", "评价机构代码", "0000", [["0000", "0000 · 省级备案固定代码"]], { when: { field: "filingAuthority", values: ["provincial"] } }),
+  text("nationalInstitutionCode", "评价机构代码", "0001", {
+    pattern: "(?!0000)[0-9]{4}", maxLength: 4, inputMode: "numeric", rangeHint: "输入范围：0001–9999",
+    validate: (value) => /^(?!0000)\d{4}$/.test(value) ? "" : "请输入 0001–9999 范围内的四位评价机构代码。",
+    when: { field: "filingAuthority", values: ["national"] },
+  }),
+  select("provinceCode", "评价机构（站点）所在地", "11", SKILL_EVALUATION_PROVINCE_OPTIONS),
+  text("siteSequence", "评价机构（站点）序列码", "000001", { pattern: "[0-9]{6}", maxLength: 6, inputMode: "numeric", hint: "由所在地省级人力资源社会保障部门赋码" }),
+  yearField(2019, "year", "证书核发年份"),
+  select("level", "职业技能等级", "3", [["1", "一级 / 高级技师"], ["2", "二级 / 技师"], ["3", "三级 / 高级工"], ["4", "四级 / 中级工"], ["5", "五级 / 初级工"]]),
+], (values) => `${values.evaluator}${values.filingAuthority === "national" ? values.nationalInstitutionCode : "0000"}${values.provinceCode}${values.siteSequence}${values.year.slice(-2)}${values.level}${randomSerial(6)}`);
 
 // 文化和旅游
 configure("travel-agency-license", [
@@ -1294,12 +1366,12 @@ configure("mining-license", [
   select("associationType", "共伴生类型", "1", [["1", "1 · 非油气矿产单一矿种"], ["2", "2 · 非油气矿产有伴生矿种"], ["3", "3 · 油气矿产"]]),
   select("transferMethod", "出让方式", "2", MINING_TRANSFER_OPTIONS),
 ], (values) => `C${values.authorityLevel === "national" ? "100000" : values.authorityArea}${values.issueYear}${values.issueMonth}${values.mineralCategory}${values.associationType}${values.transferMethod}${randomSerial(7)}`);
-configure("pollutant-unit", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18, hint: "该主体代码具有实际意义，不会随机生成" })], (values) => compactNumber(values.uscc), false);
-configure("stationary-source", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18 }), select("specialMark", "赋码机关", "P", [["P", "P · 国家赋码"], ["L", "L · 省、市、区县级赋码"]])], stationarySource);
-configure("production-facility", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22 })], (values) => `${values.source}-MF-${randomSerial(4)}`);
-configure("pollution-treatment-facility", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22 }), select("element", "环境要素", "A", [["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])], (values) => `${values.source}-T${values.element}-${randomSerial(3)}`);
-configure("discharge-outlet", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22 }), select("element", "环境要素", "A", [["A", "废气"], ["W", "废水"]])], (values) => `${values.source}-D${values.element}-${randomSerial(3)}`);
-configure("pollutant-discharge-license", [text("uscc", "责任单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18 }), select("specialMark", "赋码机关", "P", [["P", "P · 国家赋码"], ["L", "L · 省、市、区县级赋码"]])], stationarySource);
+configure("pollutant-unit", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18, hint: "该主体代码具有实际意义，不会随机生成", validate: unifiedSocialCreditError })], (values) => verifiedUnifiedSocialCredit(values.uscc), false);
+configure("stationary-source", [text("uscc", "排污单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18, validate: unifiedSocialCreditError }), select("specialMark", "赋码机关", "P", [["P", "P · 国家赋码"], ["L", "L · 省、市、区县级赋码"]])], stationarySource);
+configure("production-facility", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22, validate: fixedPollutantSourceError })], (values) => `${verifiedFixedPollutantSource(values.source)}-MF-${randomSerial(4)}`);
+configure("pollution-treatment-facility", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22, validate: fixedPollutantSourceError }), select("element", "环境要素", "A", [["A", "废气"], ["W", "废水"], ["N", "噪声"], ["S", "固体废物"]])], (values) => `${verifiedFixedPollutantSource(values.source)}-T${values.element}-${randomSerial(3)}`);
+configure("discharge-outlet", [text("source", "固定污染源代码", "911101051234567883001P", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}(?!000)[0-9]{3}[LP]", maxLength: 22, validate: fixedPollutantSourceError }), select("element", "环境要素", "A", [["A", "废气"], ["W", "废水"]])], (values) => `${verifiedFixedPollutantSource(values.source)}-D${values.element}-${randomSerial(3)}`);
+configure("pollutant-discharge-license", [text("uscc", "责任单位统一社会信用代码", "911101051234567883", { pattern: "[159Y][1239][0-9A-HJ-NP-RTUWXY]{16}", maxLength: 18, validate: unifiedSocialCreditError }), select("specialMark", "赋码机关", "P", [["P", "P · 国家赋码"], ["L", "L · 省、市、区县级赋码"]])], stationarySource);
 configure("radioactive-source", [
   radio("origin", "放射源来源", "domestic", [["domestic", "国内生产"], ["imported", "国外生产"]]),
   { ...customSelect("producer", "国内生产单位代码", "04", [...RADIOACTIVE_DOMESTIC_PRODUCERS].map(([code, name]) => [code, `${code} · ${name}`])), when: { field: "origin", values: ["domestic"] } },
@@ -1390,17 +1462,23 @@ configure("organic-product-mark", [
 // 卫生
 configure("health-organization", [
   radio("organizationKind", "组织机构代码来源", "legal", [["legal", "法人或其他组织机构代码"], ["internal", "卫生行政部门内部代码（PDY）"]]),
-  text("organizationBody", "组织机构代码本体", "12345678", { pattern: "[0-9A-Za-z]{8}", maxLength: 8, rangeHint: "8 位数字或大写英文字母", when: { field: "organizationKind", values: ["legal"] } }),
-  text("internalSequence", "卫生机构登记顺序号", "00001", { pattern: "(?:0000[1-9]|000[1-9][0-9]|00[1-9][0-9]{2}|0[1-9][0-9]{3}|[1-9][0-9]{4})", maxLength: 5, inputMode: "numeric", rangeHint: "00001～99999", when: { field: "organizationKind", values: ["internal"] } }),
+  customRandom("organizationBody", "组织机构代码本体", "12345678", { pattern: "[0-9A-Za-z]{8}", maxLength: 8, rangeHint: "输入范围：8 位数字或大写英文字母", when: { field: "organizationKind", values: ["legal"] } }),
+  customRandom("internalSequence", "卫生机构登记顺序号", "00001", { pattern: "(?:0000[1-9]|000[1-9][0-9]|00[1-9][0-9]{2}|0[1-9][0-9]{3}|[1-9][0-9]{4})", maxLength: 5, inputMode: "numeric", rangeHint: "输入范围：00001–99999", when: { field: "organizationKind", values: ["internal"] } }),
   areaField("areaCode", "机构所在行政区划"),
   select("economicType", "机构登记注册类型", "11", [["11", "11 · 国有全资"], ["12", "12 · 集体全资"], ["13", "13 · 股份合作"], ["14", "14 · 联营"], ["17", "17 · 私有"], ["19", "19 · 其他内资"], ["20", "20 · 港澳台投资"], ["21", "21 · 内地和港澳台合资"], ["22", "22 · 内地和港澳台合作"], ["30", "30 · 国外投资"], ["31", "31 · 中外合资"], ["32", "32 · 中外合作"], ["90", "90 · 其他"]]),
   customSelect("institutionCategory", "卫生机构（组织）类别", "A100", [["A100", "A100 · 综合医院"], ["A200", "A200 · 中医医院"], ["A300", "A300 · 中西医结合医院"], ["A400", "A400 · 民族医院"], ["A500", "A500 · 专科医院"], ["A600", "A600 · 疗养院"], ["A700", "A700 · 护理院（站）"], ["B100", "B100 · 社区卫生服务中心"], ["B200", "B200 · 社区卫生服务站"], ["C100", "C100 · 街道卫生院"], ["C200", "C200 · 乡镇卫生院"], ["D100", "D100 · 门诊部"], ["D200", "D200 · 诊所"], ["D300", "D300 · 卫生所（室）"], ["D400", "D400 · 医务室"], ["D500", "D500 · 中小学卫生保健所"], ["D600", "D600 · 村卫生室"]]),
   select("management", "机构分类管理", "1", [["1", "1 · 非营利性医疗机构"], ["2", "2 · 营利性医疗机构"], ["9", "9 · 其他卫生机构"]]),
 ], (values) => {
-  const body = values.organizationKind === "internal" ? `PDY${values.internalSequence}` : values.organizationBody;
+  const organizationBody = values.organizationBody === RANDOM_FIELD_SENTINEL
+    ? randomCharacters(ORGANIZATION_CODE_CHARACTERS, 8)
+    : values.organizationBody;
+  const internalSequence = values.internalSequence === RANDOM_FIELD_SENTINEL ? randomSerial(5) : values.internalSequence;
+  const body = values.organizationKind === "internal" ? `PDY${internalSequence}` : organizationBody;
   const organization = `${body}${calculateOrganizationCodeCheck(body)}`;
   return `${organization.slice(0, 8)}-${organization[8]} ${values.areaCode} ${values.economicType} ${values.institutionCategory} ${values.management}`;
-}, false);
+}, (values) => values.organizationKind === "internal"
+  ? values.internalSequence === RANDOM_FIELD_SENTINEL
+  : values.organizationBody === RANDOM_FIELD_SENTINEL);
 configure("physician-qualification", [
   yearField(1999, "year", "资格取得年份"), provinceNumericField(),
   select("level", "医师级别", "1", [["1", "执业医师"], ["2", "执业助理医师"], ["X", "乡镇执业助理医师"]]),
