@@ -17,6 +17,7 @@ import {
   SCHOOL_IDENTIFIER_CATEGORIES,
   SCHOOL_IDENTIFIER_CATEGORY_PATTERN,
 } from "./education-codes.js";
+import { HEALTH_ORGANIZATION_FINAL_MAP } from "./health-organization-categories.js";
 
 /** @typedef {import("./types.js").Interpretation} Interpretation */
 /** @typedef {import("./types.js").InterpreterContext} InterpreterContext */
@@ -2035,16 +2036,18 @@ register("organic-product-mark", /^(\d{4})(\d{2})(\d{12})$/, (match) => {
 register("health-organization", /^([0-9A-Z]{8})([0-9X])(\d{6})(\d{2})([A-HJ-Z]\d{3})([129])$/, (match, value, context) => {
   const organizationCode = `${match[1]}${match[2]}`;
   const management = new Map([["1", "非营利性医疗机构"], ["2", "营利性医疗机构"], ["9", "其他卫生机构"]]);
-  const categoryClass = new Map([["A", "医院"], ["B", "社区卫生服务中心（站）"], ["C", "卫生院"], ["D", "门诊部、诊所、医务室或村卫生室"], ["E", "急救中心（站）"], ["F", "采供血机构"], ["G", "妇幼保健机构"], ["H", "专科疾病防治机构"], ["J", "疾病预防控制机构"], ["K", "卫生监督机构"], ["L", "卫生监督检验机构"], ["M", "医学科学研究机构"], ["N", "医学教育机构"], ["O", "健康教育机构"], ["P", "其他卫生机构"], ["Q", "卫生社会团体"]]);
+  const category = HEALTH_ORGANIZATION_FINAL_MAP.get(match[5]);
   return {
     standard: `${match[1]}-${match[2]} ${match[3]} ${match[4]} ${match[5]} ${match[6]}`,
-    valid: checkOrganizationCode(organizationCode),
+    valid: checkOrganizationCode(organizationCode) && Boolean(category),
     fields: [
       { label: "组织机构代码", value: `${match[1]}-${match[2]}`, wide: true },
       { label: "组织机构代码类型", value: match[1].startsWith("PDY") ? "卫生行政部门赋予的非独立法人机构内部代码" : "法人或其他组织机构代码", wide: true },
       { label: "机构所在行政区划", value: regionName(match[3], context), wide: true },
       { label: "机构登记注册类型代码", value: match[4] },
-      { label: "卫生机构（组织）类别", value: `${match[5]} - ${categoryClass.get(match[5][0]) ?? "未收录类别"}`, wide: true },
+      { label: "卫生机构（组织）大类", value: category ? `${category.largeCode} - ${category.largeName}` : `${match[5][0]} - 未收录大类`, wide: true, tone: category ? undefined : "invalid" },
+      { label: "卫生机构（组织）中类", value: category ? `${category.middleCode} - ${category.middleName}` : `${match[5].slice(0, 2)} - 未收录中类`, wide: true, tone: category ? undefined : "invalid" },
+      { label: "卫生机构（组织）小类", value: category ? `${category.code} - ${category.name}` : `${match[5]} - 未收录小类`, wide: true, tone: category ? undefined : "invalid" },
       { label: "机构分类管理", value: `${match[6]} - ${management.get(match[6])}` },
       { label: "组织机构代码校验码", value: match[2] },
     ],

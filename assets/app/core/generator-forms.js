@@ -9,6 +9,11 @@ import {
   COURT_CASE_TYPE_OPTIONS_BY_GROUP,
 } from "./court-case-types.js";
 import { SCHOOL_IDENTIFIER_CATEGORY_OPTIONS } from "./education-codes.js";
+import {
+  HEALTH_ORGANIZATION_FINAL_OPTIONS_BY_MIDDLE,
+  HEALTH_ORGANIZATION_LARGE_OPTIONS,
+  HEALTH_ORGANIZATION_MIDDLE_OPTIONS_BY_LARGE,
+} from "./health-organization-categories.js";
 import { calculateIcao731, calculateMod112, checkMod112, compactNumber, parseFullDate } from "./shared.js";
 import { calculateFinancialInstitutionCheck, calculateMod1110, calculateOrganizationCodeCheck, calculateSpecialEquipmentCheck, checkUnifiedSocialCredit, formatIsbn } from "./standards.js";
 import { RADIOACTIVE_DOMESTIC_PRODUCERS, RADIOACTIVE_NUCLIDES, RADIOACTIVE_SOURCE_CATEGORIES } from "./radioactive-source.js";
@@ -1466,7 +1471,17 @@ configure("health-organization", [
   customRandom("internalSequence", "卫生机构登记顺序号", "00001", { pattern: "(?:0000[1-9]|000[1-9][0-9]|00[1-9][0-9]{2}|0[1-9][0-9]{3}|[1-9][0-9]{4})", maxLength: 5, inputMode: "numeric", rangeHint: "输入范围：00001–99999", when: { field: "organizationKind", values: ["internal"] } }),
   areaField("areaCode", "机构所在行政区划"),
   select("economicType", "机构登记注册类型", "11", [["11", "11 · 国有全资"], ["12", "12 · 集体全资"], ["13", "13 · 股份合作"], ["14", "14 · 联营"], ["17", "17 · 私有"], ["19", "19 · 其他内资"], ["20", "20 · 港澳台投资"], ["21", "21 · 内地和港澳台合资"], ["22", "22 · 内地和港澳台合作"], ["30", "30 · 国外投资"], ["31", "31 · 中外合资"], ["32", "32 · 中外合作"], ["90", "90 · 其他"]]),
-  customSelect("institutionCategory", "卫生机构（组织）类别", "A100", [["A100", "A100 · 综合医院"], ["A200", "A200 · 中医医院"], ["A300", "A300 · 中西医结合医院"], ["A400", "A400 · 民族医院"], ["A500", "A500 · 专科医院"], ["A600", "A600 · 疗养院"], ["A700", "A700 · 护理院（站）"], ["B100", "B100 · 社区卫生服务中心"], ["B200", "B200 · 社区卫生服务站"], ["C100", "C100 · 街道卫生院"], ["C200", "C200 · 乡镇卫生院"], ["D100", "D100 · 门诊部"], ["D200", "D200 · 诊所"], ["D300", "D300 · 卫生所（室）"], ["D400", "D400 · 医务室"], ["D500", "D500 · 中小学卫生保健所"], ["D600", "D600 · 村卫生室"]]),
+  select("institutionCategoryLarge", "卫生机构（组织）大类", "A", HEALTH_ORGANIZATION_LARGE_OPTIONS),
+  {
+    id: "institutionCategoryMiddle", label: "卫生机构（组织）中类", defaultValue: "A1", type: "select",
+    options: HEALTH_ORGANIZATION_MIDDLE_OPTIONS_BY_LARGE.A,
+    optionsFrom: "institutionCategoryLarge", optionsBy: HEALTH_ORGANIZATION_MIDDLE_OPTIONS_BY_LARGE,
+  },
+  {
+    id: "institutionCategory", label: "卫生机构（组织）小类", defaultValue: "A100", type: "select",
+    options: HEALTH_ORGANIZATION_FINAL_OPTIONS_BY_MIDDLE.A1,
+    optionsFrom: "institutionCategoryMiddle", optionsBy: HEALTH_ORGANIZATION_FINAL_OPTIONS_BY_MIDDLE,
+  },
   select("management", "机构分类管理", "1", [["1", "1 · 非营利性医疗机构"], ["2", "2 · 营利性医疗机构"], ["9", "9 · 其他卫生机构"]]),
 ], (values) => {
   const organizationBody = values.organizationBody === RANDOM_FIELD_SENTINEL

@@ -230,6 +230,8 @@ export async function createGeneratorControl(field, regions, labelId) {
     select.name = field.id;
     select.required = true;
     select.setAttribute("aria-labelledby", labelId);
+    let externallyDisabled = false;
+    const applyDisabled = () => { select.disabled = externallyDisabled || select.options.length <= 1; };
     /** @param {Array<{ value: string, label: string }>} options @param {string} preferred */
     const fillOptions = (options, preferred) => {
       select.replaceChildren();
@@ -241,12 +243,13 @@ export async function createGeneratorControl(field, regions, labelId) {
         item.selected = option.value === selectedValue;
         select.append(item);
       }
+      applyDisabled();
     };
     fillOptions(field.options ?? [], field.defaultValue);
     return {
       element: select,
       getValue: () => select.value,
-      setDisabled: (disabled) => { select.disabled = disabled; },
+      setDisabled: (disabled) => { externallyDisabled = disabled; applyDisabled(); },
       updateOptions: field.optionsFrom && field.optionsBy
         ? (values) => {
             const group = values[field.optionsFrom ?? ""];
