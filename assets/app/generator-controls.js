@@ -33,6 +33,7 @@ import {
   warmDataService,
 } from "./lazy-data-service.js";
 import { PROVINCE_CODES } from "./core/provinces.js";
+import { libraryClassLevelLabel } from "./core/library-classification-groups.js";
 /** @typedef {import("./core/types.js").EducationInstitutionResult} EducationInstitutionResult */
 
 /**
@@ -123,9 +124,11 @@ export function createGeneratorControlPlaceholder(field, labelId) {
   } else if (field.type === "library-class") {
     const picker = document.createElement("div");
     picker.className = "generator-institution-picker generator-control-loading";
+    picker.setAttribute("role", "group");
+    picker.setAttribute("aria-labelledby", labelId);
     const next = createSelect();
     if (next.firstElementChild) next.firstElementChild.textContent = "正在载入类目…";
-    picker.append(createInstitutionPickerRow("子类", next, labelId + "-1"));
+    picker.append(createInstitutionPickerRow(libraryClassLevelLabel(3), next, labelId + "-3"));
     element = picker;
   } else if (field.type === "court") {
     const picker = document.createElement("div");

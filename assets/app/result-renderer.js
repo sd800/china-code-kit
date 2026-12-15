@@ -1,3 +1,5 @@
+import { libraryClassLevelLabel } from "./core/library-classification-groups.js";
+
 /** @typedef {import("./core/types.js").Interpretation} Interpretation */
 
 const SCHOOL_INFORMATION_FIELD_LABELS = new Set([
@@ -57,7 +59,7 @@ function createInterpretationDetails(interpretation) {
       root.className = "library-class-division";
       const label = document.createElement("span");
       label.className = "library-class-level";
-      label.textContent = "基本部类";
+      label.textContent = libraryClassLevelLabel(1);
       const title = document.createElement("span");
       title.textContent = interpretation.classificationDivision;
       root.append(label, title);
@@ -67,7 +69,7 @@ function createInterpretationDetails(interpretation) {
       const row = document.createElement("li");
       const level = document.createElement("span");
       level.className = "library-class-level";
-      level.textContent = index === 0 ? "大类" : index === 1 ? "子类" : "细分 " + index;
+      level.textContent = libraryClassLevelLabel(index + 2);
       const number = document.createElement("code");
       number.textContent = code;
       const title = document.createElement("span");

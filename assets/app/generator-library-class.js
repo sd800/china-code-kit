@@ -1,4 +1,5 @@
-import { libraryClassPath, loadLibraryClassGroup } from "./core/library-classification.js";
+import { loadLibraryClassGroup } from "./core/library-classification.js";
+import { libraryClassLevelLabel } from "./core/library-classification-groups.js";
 
 /**
  * @param {import("./core/generator-forms.js").GeneratorField} field
@@ -9,7 +10,9 @@ import { libraryClassPath, loadLibraryClassGroup } from "./core/library-classifi
  */
 export async function createLibraryClassControl(field, labelId, createInstitutionPickerRow, fillSelectOptions) {
   const picker = document.createElement("div");
-  picker.className = "generator-institution-picker generator-library-picker";
+  picker.className = "generator-institution-picker";
+  picker.setAttribute("role", "group");
+  picker.setAttribute("aria-labelledby", labelId);
   const rows = document.createElement("div");
   const status = document.createElement("p");
   status.className = "generator-library-status";
@@ -29,32 +32,30 @@ export async function createLibraryClassControl(field, labelId, createInstitutio
   let disabled = false;
   let request = 0;
 
-  /** @param {number} from */
-  function appendLevels(from) {
-    const path = libraryClassPath(shard, selected);
-    for (let index = from; index < path.length; index += 1) {
-      const options = shard.children.get(path[index].code);
-      if (!options?.length) break;
-      const select = document.createElement("select");
-      const current = path[index + 1]?.code ?? "";
-      fillSelectOptions(select, [
-        { value: "", label: "停在当前类目" },
-        ...options.map(({ code, name }) => ({ value: code, label: code + " - " + name })),
-      ], current);
-      select.disabled = disabled;
-      const id = labelId + "-" + (index + 1);
-      select.addEventListener("change", event => {
-        selected = select.value || path[index].code;
-        // 保留正在操作的菜单，单独重建它的后续层级。
-        for (const row of [...rows.children].slice(index + 1)) row.remove();
-        appendLevels(index + 1);
-        event.stopPropagation();
-        picker.dispatchEvent(new Event("change", { bubbles: true }));
-      });
-      rows.append(createInstitutionPickerRow(index === 0 ? "子类" : "细分 " + (index + 1), select, id));
-    }
+  function showSelection() {
     const current = shard.classes.get(selected);
     status.textContent = current ? "当前类目  " + current.code + " · " + current.name : "";
+  }
+
+  /** @param {string} parent @param {number} level */
+  function appendLevel(parent, level) {
+    const children = shard.children.get(parent);
+    if (!children?.length) return;
+    const select = document.createElement("select");
+    fillSelectOptions(select, [
+      { value: "", label: `停在 ${parent}` },
+      ...children.map(({ code, name }) => ({ value: code, label: code + " - " + name })),
+    ], "");
+    select.disabled = disabled;
+    const row = createInstitutionPickerRow(libraryClassLevelLabel(level), select, labelId + "-" + level);
+    const nextIndex = rows.children.length + 1;
+    select.addEventListener("change", () => {
+      for (const lowerRow of [...rows.children].slice(nextIndex)) lowerRow.remove();
+      selected = select.value || parent;
+      if (select.value) appendLevel(selected, level + 1);
+      showSelection();
+    });
+    rows.append(row);
   }
 
   /** @param {string} next */
@@ -71,7 +72,8 @@ export async function createLibraryClassControl(field, labelId, createInstitutio
       const loaded = await loadLibraryClassGroup(next);
       if (current !== request) return;
       shard = loaded;
-      appendLevels(0);
+      appendLevel(group, 3);
+      showSelection();
     } catch {
       if (current !== request) return;
       failed = true;
@@ -86,7 +88,8 @@ export async function createLibraryClassControl(field, labelId, createInstitutio
   }
 
   retry.addEventListener("click", () => { void load(group); });
-  appendLevels(0);
+  appendLevel(group, 3);
+  showSelection();
   return {
     element: picker,
     getValue: () => selected,

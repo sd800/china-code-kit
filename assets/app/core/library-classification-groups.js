@@ -28,6 +28,13 @@ export const LIBRARY_CLASS_DIVISION_BY_GROUP = new Map(
   LIBRARY_CLASS_DIVISIONS.flatMap(({ id, name, groups }) => [...groups].map(group => /** @type {const} */ ([group, { id, name }]))),
 );
 
+/** @param {number} level */
+export function libraryClassLevelLabel(level) {
+  if (level === 1) return "基本部类";
+  if (level === 2) return "大类";
+  return `第 ${level} 级`;
+}
+
 /** @param {string} raw */
 export function normalizeLibraryClass(raw) {
   const value = normalizeNumber(raw)

@@ -34,6 +34,10 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 720px) {
+  .generator-field[data-control-type="library-class"] { padding-block: 0; }
+}
+
 @media (max-width: 420px) {
   .library-class-path li { grid-template-columns: max-content minmax(0, 1fr); }
   .library-class-path li > span:last-child { grid-column: 1 / -1; }
