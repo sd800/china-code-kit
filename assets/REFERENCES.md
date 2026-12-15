@@ -148,6 +148,11 @@ MOD 11-2 使用权重 `7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2`。�
 - 已公开的报纸标识另作解读：军队报纸 `CN 81-0001/(J)` 参见[《解放军报》报头](https://rmt-static-publish.81.cn/file/20231110/baf8fe0d85e67c2a2c83c4c7a6f60fac.pdf)，高校校报 `CN(G)33-0201` 参见[《浙江大学报》启用刊号公告](https://zdjy.zju.edu.cn/review/toReview?dbID=23&dbName=ZHEJIANGDAXUEBAO&sysID=17777)。这里的 `J/G` 不按期刊的艺术/文化分类解释；军队报纸的 `81` 不解释成香港。生成器采用国标正文中的通用报纸规则，不随机分配这类特别标识。
 - 中国标准书号区分现行 13 位 ISBN 与历史 10 位 ISBN；只有 1986 年规则另附分类种次号（[国家出版局实施通知及所附标准转载](https://law1.110.com/law_161221.html)）。历史工业技术类支持双字母，ISBN-10 允许校验字符 `X`；现行 13 位书号不再添加旧制分类种次号。ISBN 生成菜单当前使用中国大陆组号 `7`，因此仅提供与其对应的 `978` 前缀，不生成 `979-7` 组合。国际 ISBN、ISSN 的原有校验规则保留。
 
+### 中国图书馆分类法分类号
+
+- 使用《中国图书馆分类法》第五版的 22 个大类及选录的常用子类。本地表位于 `assets/app/core/library-classification.js`。大类和常用类目核对清华大学图书馆的公开简表，文学细目和计算机细目分别核对馆藏分类及期刊投稿分类资料。[国家图书馆出版社](https://www.nlcpress.com/ProductView.aspx?Id=11836) · [清华大学图书馆简表](https://lib.tsinghua.edu.cn/info/1049/3358.htm) · [武汉图书馆馆藏分类](https://opac.whlib.org.cn/opac/search?q=I247.5) · [《计算机应用》中图分类号](https://www.joca.cn/CN/column/column14.shtml)
+- 首页仅作精确目录匹配。专属解析页对符合基本类号写法但未收录的细类显示已知上位类。生成页从同一张表选择类目，没有随机字段。独立类号与 CN 刊号后缀按各自规则解析，完整索书号的书次号和复分、组配规则另见馆藏指南。[华东师范大学图书馆：图书分类法](https://lib.ecnu.edu.cn/tsflf/list.htm) · [复旦大学图书馆：书刊排架](https://library.fudan.edu.cn/e8/ad/c42800a518317/page.htm)
+
 ## 广播电影电视
 
 ### 电影备案、许可、公映号与影片排次号

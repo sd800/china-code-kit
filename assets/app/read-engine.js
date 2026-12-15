@@ -6,6 +6,11 @@ import {
 
 /** @param {string} raw @param {string} typeId */
 export async function parseNumber(raw, typeId) {
+  if (typeId === "chinese-library-classification") {
+    const { interpretLibraryClassification } = await import("./core/library-classification.js");
+    const result = interpretLibraryClassification(raw, true);
+    return result ? [result] : [];
+  }
   // 专属转换入口采用宽松过滤；首页仍由 interpretNumbers 严格匹配。
   if (typeId === "chinese-telegraph-code") {
     const text = raw.normalize("NFKC");

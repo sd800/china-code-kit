@@ -9,6 +9,7 @@ import { NUMBER_TYPE_ORDER } from "./catalog.js";
 import { interpretGeneralNumbers } from "./registry.js";
 import { canonicalizeProvincePrefix } from "./provinces.js";
 import { interpretChineseTelegraph } from "./chinese-telegraph.js";
+import { interpretLibraryClassification, LIBRARY_CLASSIFICATION_ID } from "./library-classification.js";
 import { compactNumber, fieldHasFutureDate, normalizeNumber } from "./shared.js";
 
 /** @typedef {import("./types.js").Interpretation} Interpretation */
@@ -63,6 +64,10 @@ export async function interpretNumbers(raw, context, typeId) {
     }
   }
   results.push(...await interpretGeneralNumbers(compact, context, typeId));
+  if (!typeId || typeId === LIBRARY_CLASSIFICATION_ID) {
+    const classification = interpretLibraryClassification(raw, typeId === LIBRARY_CLASSIFICATION_ID);
+    if (classification) results.push(classification);
+  }
   if (!typeId || typeId === "chinese-telegraph-code") {
     const telegraph = await interpretChineseTelegraph(raw);
     if (telegraph) results.push(telegraph);

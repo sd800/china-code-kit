@@ -2,6 +2,7 @@ import { PROVINCE_CODES } from "./provinces.js";
 import { APPLICATION_PROVINCE_CODES } from "./regions.js";
 import { createTelegraphCodebook } from "./telegraph-codebook.js";
 import { TELEGRAPH_CHARACTERS } from "../../data/chinese-telegraph/mainland.js";
+import { isListedLibraryClass, LIBRARY_CLASS_GROUP_OPTIONS, LIBRARY_CLASS_OPTIONS_BY_GROUP } from "./library-classification.js";
 import { PUBLICATION_CLASS_GROUPS, CN_CLASS_OPTIONS_BY_GROUP, CN_REGION_PROVINCES, CN_REGION_OPTIONS_BY_PROVINCE, LEGACY_BOOK_CLASS_OPTIONS, cnSequenceRange } from "./publication-codes.js";
 import { getFixedTelephonePlan } from "./telephone-numbering.js";
 import {
@@ -962,6 +963,17 @@ configure("cn-serial-publication", [
   return `CN ${region}-${sequence}${values.kind === "journal" ? "/" + values.classCode : ""}`;
 });
 configure("issn", [], () => { const value = issn(randomSerial(7)); return `ISSN ${value.slice(0, 4)}-${value.slice(4)}`; });
+configure("chinese-library-classification", [
+  select("classGroup", "分类大类", "I", LIBRARY_CLASS_GROUP_OPTIONS),
+  select("classCode", "类目", "I247.57", [], {
+    options: LIBRARY_CLASS_OPTIONS_BY_GROUP.I,
+    optionsFrom: "classGroup",
+    optionsBy: LIBRARY_CLASS_OPTIONS_BY_GROUP,
+  }),
+], ({ classGroup, classCode }) => {
+  if (!isListedLibraryClass(classCode) || classCode[0] !== classGroup) throw new Error("请选择该大类下已收录的类目");
+  return classCode;
+}, false);
 
 // 广播电影电视
 configure("film-script-filing", [select("filmType", "影片类别", "剧", [["剧", "故事影片"], ["动", "动画影片"], ["纪", "纪录影片"], ["科", "科教影片"], ["特", "特种影片"], ["虚", "虚拟现实影片"]]), yearField(2004, "year", "备案年份")], (values) => `影${values.filmType}备字〔${values.year}〕第${randomSerial(5)}号`);

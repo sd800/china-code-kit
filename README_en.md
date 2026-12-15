@@ -2,7 +2,7 @@
 
 [Simplified Chinese](README.md)
 
-China Code Kit is a privacy-first, browser-only toolkit for recognizing, explaining, validating, and composing identifiers used by public authorities and institutions in China. It covers 118 identifier formats across 17 subject domains, from identity documents and education credentials to company registrations, vehicle plates, court case numbers, and professional licences.
+China Code Kit is a privacy-first, browser-only toolkit for recognizing, explaining, validating, and composing identifiers used by public authorities and institutions in China. It covers 119 identifier formats across 17 subject domains, from identity documents and education credentials to company registrations, vehicle plates, court case numbers, and professional licences.
 
 The application is entirely static. It has no backend, account system, analytics, upload feature, CDN dependency, or runtime call to an external service. It can be published directly from the root of a GitHub Pages repository or downloaded and opened locally by double-clicking <code>index.html</code>.
 
@@ -17,7 +17,7 @@ China Code Kit brings those rules into one local web application. A user can pas
 ## Highlights
 
 - Recognizes identifier families automatically and keeps every plausible match when formats overlap
-- Provides 118 dedicated reader pages and 117 standalone generator pages
+- Provides 119 dedicated reader pages and 118 standalone generator pages
 - Combines Chinese telegraph-code reading and generation in one dedicated page
 - Explains meaningful fields such as issuing region, institution, date, category, serial segment, and checksum
 - Calculates published check digits for formats including citizen identity numbers, Unified Social Credit Identifiers, ISBN, ISSN, patent application numbers, food licences, and VINs
@@ -37,7 +37,7 @@ The internal catalog is organized by the authority or subject area that defines 
 | --- | ---: | --- |
 | Identity documents | 6 | Resident Identity Card, Hong Kong/Macao/Taiwan resident permits, Foreign Permanent Resident ID Card, driver-file number, Chinese telegraph code |
 | Education | 10 | Degree and diploma numbers, higher/vocational/graduate subject codes, national student numbers, teacher qualifications, institution and staff identifiers, Putonghua certificates |
-| News and publication | 4 | China Standard Book Number, ISBN, Chinese serial publication number, ISSN |
+| News and publication | 5 | China Standard Book Number, ISBN, Chinese serial publication number, ISSN, Chinese Library Classification (CLC) |
 | Film, radio and television | 6 | Screenplay filings, co-production filings and permits, public-screening licences, distribution licences, film scheduling identifiers |
 | Market regulation | 8 | Unified Social Credit Identifier, Organization Identifier, investment-project code, food licences and filings, industrial-product licence, special-equipment identifier |
 | Commerce | 9 | Patent document numbers, import/export licences, overseas investment and establishment certificates, customs declaration numbers, trademark registration number |
@@ -122,13 +122,13 @@ The repository includes the custom domain file for <code>id.songming.org</code>.
 
 - <code>/</code> is the canonical home page.
 - <code>/index</code>, <code>/index/</code>, and <code>/index.html</code> redirect to <code>/</code>.
-- 117 standalone generators use <code>/encode/{permanent-route}/</code>.
-- 118 focused readers use <code>/read/{permanent-route}/</code>.
+- 118 standalone generators use <code>/encode/{permanent-route}/</code>.
+- 119 focused readers use <code>/read/{permanent-route}/</code>.
 - Chinese telegraph code uses <code>/read/a7/</code> as a combined reader/generator. <code>/encode/a7/</code> is deliberately invalid.
 - Visible links, canonical metadata, and the sitemap never expose <code>index</code> or <code>index.html</code> as a page suffix.
 - Unknown paths reach the custom 404 page and retain an HTTP 404 response on GitHub Pages.
 
-The root [sitemap](sitemap.xml) contains the home page and 235 valid type pages, for 236 canonical URLs in total. [llms.txt](llms.txt) presents the same catalog by business domain for tools that support that convention.
+The root [sitemap](sitemap.xml) contains the home page and 237 valid type pages, for 238 canonical URLs in total. [llms.txt](llms.txt) presents the same catalog by business domain for tools that support that convention.
 
 Append an identifier directly after <code>https://id.songming.org/#</code> to recognize it on the home page. For example, open <code>https://id.songming.org/#110000</code> or <code>https://id.songming.org/#京A·12345</code>. If you build a link in code, use <code>encodeURIComponent</code> to encode the value. The browser keeps the fragment out of the HTTP request. The page removes it from the address bar and the current navigation entry before recognition, so refreshing does not replay the lookup. Share the original link only with its intended recipients because it contains the identifier.
 
@@ -177,8 +177,8 @@ The implementation and switch are retained. When re-enabled, cache mode is desig
 ├── index.html                 # Home page and local-file entry
 ├── README.md                  # Simplified Chinese project guide
 ├── README_en.md               # English project guide
-├── encode/                    # 117 static generator routes
-├── read/                      # 118 static reader routes
+├── encode/                    # 118 static generator routes
+├── read/                      # 119 static reader routes
 ├── assets/
 │   ├── app/                   # Browser application and generated bundles
 │   ├── data/                  # Sharded reference datasets

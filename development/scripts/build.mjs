@@ -86,6 +86,7 @@ const baseAssets = [
   "./assets/app/core/shared.js",
   "./assets/app/core/standards.js",
   "./assets/app/core/publication-codes.js",
+  "./assets/app/core/library-classification.js",
   "./assets/app/core/catalog.js",
   "./assets/app/core/cache-mode.js",
   "./assets/app/core/generator-forms.js",

@@ -56,6 +56,7 @@ export const BUSINESS_CATEGORIES = [
       { id: "isbn", name: "国际标准书号", route: "c2" },
       { id: "cn-serial-publication", name: "国内统一连续出版物号", route: "c3" },
       { id: "issn", name: "国际标准连续出版物号", route: "c5" },
+      { id: "chinese-library-classification", name: "中国图书馆分类法分类号", route: "c6", custom: true },
     ],
   },
   {
@@ -261,7 +262,7 @@ const itemsByRoute = new Map(BUSINESS_CATEGORIES.flatMap(category => category.it
 /** 首页保留用户指定的大类和条目次序；禁止用于内部业务文档分组。 */
 const HOMEPAGE_LAYOUT = [
   { id: "identity", name: "身份证件", routes: ["a1","a2","a3","a5","a6","a7"] },
-  { id: "education-publishing", name: "教育与出版", routes: ["b1","b2","b3","b5","b6","b7","b8","b9","b10","b11","c1","c2","c3","c5","d1","d2","d3","d5","d6","d7"] },
+  { id: "education-publishing", name: "教育与出版", routes: ["b1","b2","b3","b5","b6","b7","b8","b9","b10","b11","c1","c2","c3","c5","c6","d1","d2","d3","d5","d6","d7"] },
   { id: "business-trade", name: "工商与贸易", routes: ["e1","e2","f1","e3","h1","h2","h3","f2","f3","f5","f6","f7","f8","f9","e5","e6","e7","e8","e9","f10","g1","g2"] },
   { id: "industry-transport", name: "工业与交通", routes: ["j1","k1","k2","j2","j3","k3","k5"] },
   { id: "finance", name: "财政与金融", routes: ["m1","m2","m3","m9","m10"] },

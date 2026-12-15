@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "China Code Kit：支持 118 类中国常用号码识别、解读与规则化生成的纯静态网站",
+  "description": "China Code Kit：支持 119 类中国常用号码识别、解读与规则化生成的纯静态网站",
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",

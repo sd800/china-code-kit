@@ -11,6 +11,10 @@ coverage/
 *.tsbuildinfo
 *.log
 development/sidenote/
+sidenote/
+
+# 本地维护工具
+/g.sh
 
 # 操作系统文件
 .DS_Store
