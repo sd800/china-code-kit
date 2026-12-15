@@ -5,6 +5,7 @@ import { deflateSync } from "node:zlib";
 import { build, transform } from "esbuild";
 import { BUSINESS_CATEGORIES, GENERATOR_ROUTES, NUMBER_ROUTES, NUMBER_CATEGORIES, numberEntryPath } from "../../assets/app/core/catalog.js";
 import { CACHE_MODE_ENABLED } from "../../assets/app/core/cache-mode.js";
+import { LIBRARY_CLASS_GROUPS, LIBRARY_CLASSIFICATION_ID } from "../../assets/app/core/library-classification-groups.js";
 import { generateReadPages, readPageSubject } from "./read-pages.mjs";
 import { createGeneratorPage, prepareGeneratorStyles } from "./generator-pages.mjs";
 import { createBusinessCatalog } from "./business-catalog.mjs";
@@ -79,6 +80,7 @@ const baseAssets = [
   "./assets/app/data-service.js",
   "./assets/app/generator-telephone.js",
   "./assets/app/generator-controls.js",
+  "./assets/app/generator-library-class.js",
   "./assets/app/generator-runtime-loader.js",
   "./assets/app/local-data-loader.js",
   "./assets/app/module-retry.js",
@@ -87,6 +89,9 @@ const baseAssets = [
   "./assets/app/core/standards.js",
   "./assets/app/core/publication-codes.js",
   "./assets/app/core/library-classification.js",
+  "./assets/app/core/library-classification-groups.js",
+  ...LIBRARY_CLASS_GROUPS.map(([group]) => "./assets/data/library-classification/" + group + ".js"),
+  "./assets/library-classification.css",
   "./assets/app/core/catalog.js",
   "./assets/app/core/cache-mode.js",
   "./assets/app/core/generator-forms.js",
@@ -349,7 +354,8 @@ async function synchronizeSupportOverview() {
 }
 
 async function inlineSiteStyles() {
-  const source = await readFile(resolve(root, "assets/styles.css"), "utf8");
+  const source = (await Promise.all(["assets/styles.css", "assets/library-classification.css"]
+    .map(path => readFile(resolve(root, path), "utf8")))).join("\n");
   const { code } = await transform(source, {
     loader: "css",
     minify: true,
@@ -397,13 +403,16 @@ async function synchronizeServiceWorkerCacheMode() {
 
 async function generateGeneratorPages() {
   const styles = await prepareGeneratorStyles(root);
+  const libraryStyles = (await transform(await readFile(resolve(root, "assets/library-classification.css"), "utf8"),
+    { loader: "css", minify: true, legalComments: "none" })).code.trim();
   const encodeRoot = resolve(root, "encode");
   await mkdir(encodeRoot, { recursive: true });
   await writeFile(resolve(encodeRoot, "index.html"), createEncodeLandingPage());
   await Promise.all(GENERATOR_ROUTES.map(async ({ route, typeId, name }) => {
     const directory = resolve(encodeRoot, route);
     await mkdir(directory, { recursive: true });
-    await writeFile(resolve(directory, "index.html"), await createGeneratorPage(styles, { route, typeId, name }));
+    const css = typeId === LIBRARY_CLASSIFICATION_ID ? styles + libraryStyles : styles;
+    await writeFile(resolve(directory, "index.html"), await createGeneratorPage(css, { route, typeId, name }));
   }));
   const sitemapUrls = ["/", ...NUMBER_ROUTES.flatMap(({ route, combinedReader }) =>
     combinedReader ? [`/read/${route}/`] : [`/encode/${route}/`, `/read/${route}/`])];

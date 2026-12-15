@@ -2,7 +2,7 @@ import { PROVINCE_CODES } from "./provinces.js";
 import { APPLICATION_PROVINCE_CODES } from "./regions.js";
 import { createTelegraphCodebook } from "./telegraph-codebook.js";
 import { TELEGRAPH_CHARACTERS } from "../../data/chinese-telegraph/mainland.js";
-import { isListedLibraryClass, LIBRARY_CLASS_GROUP_OPTIONS, LIBRARY_CLASS_OPTIONS_BY_GROUP } from "./library-classification.js";
+import { LIBRARY_CLASS_DIVISIONS, LIBRARY_CLASS_GROUPS, normalizeLibraryClass } from "./library-classification-groups.js";
 import { PUBLICATION_CLASS_GROUPS, CN_CLASS_OPTIONS_BY_GROUP, CN_REGION_PROVINCES, CN_REGION_OPTIONS_BY_PROVINCE, LEGACY_BOOK_CLASS_OPTIONS, cnSequenceRange } from "./publication-codes.js";
 import { getFixedTelephonePlan } from "./telephone-numbering.js";
 import {
@@ -29,7 +29,7 @@ import {
  * @typedef GeneratorField
  * @property {string} id
  * @property {string} label
- * @property {"text" | "number" | "date" | "select" | "radio" | "checkbox" | "randomizable" | "custom-random" | "custom-select" | "region" | "country" | "country-alpha2" | "country-alpha3" | "institution" | "specialty" | "court" | "industry" | "film-country" | "film-version" | "plate-authority" | "telephone-area" | "mobile-network" | "mobile-hlr"} type
+ * @property {"text" | "number" | "date" | "select" | "radio" | "checkbox" | "randomizable" | "custom-random" | "custom-select" | "region" | "country" | "country-alpha2" | "country-alpha3" | "institution" | "specialty" | "court" | "industry" | "film-country" | "film-version" | "plate-authority" | "telephone-area" | "mobile-network" | "mobile-hlr" | "library-class"} type
  * @property {string} defaultValue
  * @property {string} [customValue]
  * @property {string} [generationFallback]
@@ -964,14 +964,18 @@ configure("cn-serial-publication", [
 });
 configure("issn", [], () => { const value = issn(randomSerial(7)); return `ISSN ${value.slice(0, 4)}-${value.slice(4)}`; });
 configure("chinese-library-classification", [
-  select("classGroup", "分类大类", "I", LIBRARY_CLASS_GROUP_OPTIONS),
-  select("classCode", "类目", "I247.57", [], {
-    options: LIBRARY_CLASS_OPTIONS_BY_GROUP.I,
-    optionsFrom: "classGroup",
-    optionsBy: LIBRARY_CLASS_OPTIONS_BY_GROUP,
+  select("classDivision", "基本部类", "social-sciences", LIBRARY_CLASS_DIVISIONS.map(({ id, name }) => [id, name])),
+  select("classGroup", "大类", "I", LIBRARY_CLASS_GROUPS
+    .filter(([code]) => LIBRARY_CLASS_DIVISIONS.find(({ id }) => id === "social-sciences")?.groups.includes(code))
+    .map(([code, name]) => [code, code + " - " + name]), {
+    optionsFrom: "classDivision",
+    optionsBy: Object.fromEntries(LIBRARY_CLASS_DIVISIONS.map(({ id, groups }) => [
+      id, LIBRARY_CLASS_GROUPS.filter(([code]) => groups.includes(code)).map(([code, name]) => ({ value: code, label: code + " - " + name })),
+    ])),
   }),
+  { id: "classCode", label: "逐级选择类目", type: "library-class", defaultValue: "I", optionsFrom: "classGroup" },
 ], ({ classGroup, classCode }) => {
-  if (!isListedLibraryClass(classCode) || classCode[0] !== classGroup) throw new Error("请选择该大类下已收录的类目");
+  if (classCode[0] !== classGroup || normalizeLibraryClass(classCode) !== classCode) throw new Error("请选择该大类下已收录的类目");
   return classCode;
 }, false);
 

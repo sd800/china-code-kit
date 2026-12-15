@@ -181,7 +181,7 @@ define("issn", "ISSN 由 7 位顺序数字和 1 位 MOD 11 校验字符组成，
   const value = issn(randomSerial(7));
   return `ISSN ${value.slice(0, 4)}-${value.slice(4)}`;
 });
-define("chinese-library-classification", "中国图书馆分类法（中图法）使用字母和数字逐级标记文献类目，细分数字每三位用圆点分隔。本地目录覆盖第五版 22 个大类及常用子类，可按类目选出对应分类号。复分号、组配号和带书次号的完整索书号请查馆藏目录或详表。", () => "I247.57", false);
+define("chinese-library-classification", "中国图书馆分类法（中图法）使用字母和数字逐级标记文献类目，细分数字每三位用圆点分隔。本地目录收录第五版全部 22 个大类与部分细类，共 192 个类目。可逐级选取类目，也可停在上位类。复分号、组配号和完整索书号请查馆藏目录或详表。", () => "I", false);
 
 // 广播电影电视
 define("film-script-filing", "备案立项号按影片类别代字、备案年份和年度立项序号编排。", () => `影剧备字〔${currentYear(2004)}〕第${randomSerial(5)}号`);

@@ -43,6 +43,45 @@ function createResultGrid(fields, degreeInformation = false) {
 
 /** @param {Interpretation} interpretation */
 function createInterpretationDetails(interpretation) {
+  if (interpretation.classificationPath?.length) {
+    const sections = document.createElement("div");
+    sections.className = "result-sections";
+    const section = document.createElement("section");
+    const heading = document.createElement("h3");
+    heading.className = "result-section-title";
+    heading.textContent = "已收录的分类层级";
+    const path = document.createElement("ol");
+    path.className = "library-class-path";
+    if (interpretation.classificationDivision) {
+      const root = document.createElement("li");
+      root.className = "library-class-division";
+      const label = document.createElement("span");
+      label.className = "library-class-level";
+      label.textContent = "基本部类";
+      const title = document.createElement("span");
+      title.textContent = interpretation.classificationDivision;
+      root.append(label, title);
+      path.append(root);
+    }
+    for (const [index, { code, name }] of interpretation.classificationPath.entries()) {
+      const row = document.createElement("li");
+      const level = document.createElement("span");
+      level.className = "library-class-level";
+      level.textContent = index === 0 ? "大类" : index === 1 ? "子类" : "细分 " + index;
+      const number = document.createElement("code");
+      number.textContent = code;
+      const title = document.createElement("span");
+      title.textContent = name;
+      if (code === interpretation.normalized) row.setAttribute("aria-current", "true");
+      row.append(level, number, title);
+      path.append(row);
+    }
+    section.append(heading, path);
+    // 路径末行已经给出精确类名，未收录时另保留提示字段。
+    if (interpretation.tone === "warning") sections.append(createResultGrid(interpretation.fields));
+    sections.append(section);
+    return sections;
+  }
   const informationTitle = GROUPED_EDUCATION_RESULT_SECTIONS.get(interpretation.typeId);
   if (!informationTitle) return createResultGrid(interpretation.fields);
 

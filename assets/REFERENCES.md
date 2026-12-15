@@ -150,8 +150,10 @@ MOD 11-2 使用权重 `7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2`。�
 
 ### 中国图书馆分类法分类号
 
-- 使用《中国图书馆分类法》第五版的 22 个大类及选录的常用子类。本地表位于 `assets/app/core/library-classification.js`。大类和常用类目核对清华大学图书馆的公开简表，文学细目和计算机细目分别核对馆藏分类及期刊投稿分类资料。[国家图书馆出版社](https://www.nlcpress.com/ProductView.aspx?Id=11836) · [清华大学图书馆简表](https://lib.tsinghua.edu.cn/info/1049/3358.htm) · [武汉图书馆馆藏分类](https://opac.whlib.org.cn/opac/search?q=I247.5) · [《计算机应用》中图分类号](https://www.joca.cn/CN/column/column14.shtml)
-- 首页仅作精确目录匹配。专属解析页对符合基本类号写法但未收录的细类显示已知上位类。生成页从同一张表选择类目，没有随机字段。独立类号与 CN 刊号后缀按各自规则解析，完整索书号的书次号和复分、组配规则另见馆藏指南。[华东师范大学图书馆：图书分类法](https://lib.ecnu.edu.cn/tsflf/list.htm) · [复旦大学图书馆：书刊排架](https://library.fudan.edu.cn/e8/ad/c42800a518317/page.htm)
+- 本地目录选录《中国图书馆分类法》第五版 192 个类目，覆盖全部 22 个大类。大类和常用类目核对清华大学图书馆的公开简表，文学细目和计算机细目分别核对馆藏分类及期刊投稿分类资料。[国家图书馆出版社](https://www.nlcpress.com/ProductView.aspx?Id=11836) · [清华大学图书馆简表](https://lib.tsinghua.edu.cn/info/1049/3358.htm) · [武汉图书馆馆藏分类](https://opac.whlib.org.cn/opac/search?q=I247.5) · [《计算机应用》中图分类号](https://www.joca.cn/CN/column/column14.shtml)
+- `assets/data/library-classification/` 按大类分片，每条记录包含类号、类名和已收录的直接上位类。识别和选择按需载入对应分片。首页精确匹配，专属解析页对未收录的细类分行显示已知上位类。选择页允许逐级选择，也可停在任意已收录层级。
+- 五个基本部类列在 22 个大类之上。社会科学包含 C 至 K，自然科学包含 N 至 X 中启用的字母。基本部类本身不另产出类号。[人民教育出版社图书馆](https://www.pep.com.cn/tsg/tsg_hdjl/tsg_hdjl_fwzn/202601/P020260427546345748099.pdf)
+- 独立类号与 CN 刊号后缀各按其规则解析。完整索书号的书次号、复分和组配规则可查馆藏指南。[华东师范大学图书馆：图书分类法](https://lib.ecnu.edu.cn/tsflf/list.htm) · [复旦大学图书馆：书刊排架](https://library.fudan.edu.cn/e8/ad/c42800a518317/page.htm)
 
 ## 广播电影电视
 

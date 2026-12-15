@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { transform } from "esbuild";
 import { BUSINESS_CATEGORIES } from "../../assets/app/core/catalog.js";
 import { getGeneratorDefinition } from "../../assets/app/core/generators.js";
+import { LIBRARY_CLASSIFICATION_ID } from "../../assets/app/core/library-classification-groups.js";
 
 const origin = "https://id.songming.org";
 const brand = "中国各类号码本地解读/生成工具";
@@ -20,12 +21,15 @@ export function readPageSubject({ id, name }) {
 /** 静态可索引正文与首帧样式，不依赖客户端渲染标题或规则。 */
 export async function generateReadPages(root, landingPage) {
   const source = await readFile(resolve(root, "assets/read.css"), "utf8");
-  const css = (await transform(source, { loader: "css", minify: true, legalComments: "none" })).code.trim();
-  const styleHash = createHash("sha256").update(css).digest("base64");
+  const commonCss = (await transform(source, { loader: "css", minify: true, legalComments: "none" })).code.trim();
+  const libraryCss = (await transform(await readFile(resolve(root, "assets/library-classification.css"), "utf8"),
+    { loader: "css", minify: true, legalComments: "none" })).code.trim();
   await mkdir(resolve(root, "read"), { recursive: true });
   await writeFile(resolve(root, "read/index.html"), landingPage);
   for (const category of BUSINESS_CATEGORIES) {
     for (const item of category.items) {
+      const css = item.id === LIBRARY_CLASSIFICATION_ID ? commonCss + libraryCss : commonCss;
+      const styleHash = createHash("sha256").update(css).digest("base64");
       const rule = getGeneratorDefinition(item.id)?.rule;
       if (!rule) throw new Error(`解析页面缺少规则说明：${item.id}`);
       const url = `${origin}/read/${item.route}/`;

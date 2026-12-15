@@ -17,6 +17,8 @@
  * @property {DetailField[]} fields
  * @property {string[]} notes
  * @property {string} [catalogId]
+ * @property {string} [classificationDivision]
+ * @property {Array<{ code: string, name: string }>} [classificationPath]
  *
  * @typedef RegionResult
  * @property {boolean} known

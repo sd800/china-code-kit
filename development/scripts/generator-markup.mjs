@@ -4,8 +4,8 @@ import { getRegions } from "../../assets/app/data-service.js";
 import { generatorFieldIsVisible } from "../../assets/app/core/generator-forms.js";
 import { generatorIsRandomized } from "../../assets/app/core/generators.js";
 
-const deferred = new Set(["region", "country", "country-alpha2", "country-alpha3", "industry", "film-country", "film-version", "plate-authority", "institution", "specialty", "court", "telephone-area", "mobile-network", "mobile-hlr"]);
-const compoundClasses = { "mobile-hlr": "mobile-hlr", "custom-select": "custom-select", randomizable: "randomizable", "custom-random": "custom-random", institution: "institution", specialty: "specialty", court: "court", "telephone-area": "telephone" };
+const deferred = new Set(["region", "country", "country-alpha2", "country-alpha3", "industry", "film-country", "film-version", "plate-authority", "institution", "specialty", "court", "telephone-area", "mobile-network", "mobile-hlr", "library-class"]);
+const compoundClasses = { "mobile-hlr": "mobile-hlr", "custom-select": "custom-select", randomizable: "randomizable", "custom-random": "custom-random", institution: "institution", specialty: "specialty", "library-class": "specialty", court: "court", "telephone-area": "telephone" };
 installStaticDOM();
 
 export async function createGeneratorMarkup(definition) {
@@ -18,7 +18,9 @@ export async function createGeneratorMarkup(definition) {
     const labelId = "generator-label-" + field.id;
     const lazy = deferred.has(field.type);
     const regions = field.type === "region" ? await getRegions(field.defaultValue) : field.type === "institution" ? await getRegions() : null;
-    const control = await createGeneratorControl(field, regions, labelId);
+    const control = field.type === "library-class"
+      ? createGeneratorControlPlaceholder(field, labelId)
+      : await createGeneratorControl(field, regions, labelId);
     // 使用真实默认选项/布局，数据库下拉只保留选中项，不把整个表嵌入 HTML。
     if (visible) control.updateOptions?.(values);
     if (lazy) {

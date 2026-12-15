@@ -98,6 +98,7 @@ const DEFERRED_GENERATOR_CONTROL_TYPES = new Set([
   "plate-authority",
   "institution",
   "specialty",
+  "library-class",
   "court",
   "telephone-area",
   "mobile-network",
@@ -613,6 +614,7 @@ async function renderGenerator(typeId) {
     if (field.type === "custom-random") fieldContainer.classList.add("generator-field-custom-random");
     if (field.type === "institution") fieldContainer.classList.add("generator-field-institution");
     if (field.type === "specialty") fieldContainer.classList.add("generator-field-specialty");
+    if (field.type === "library-class") fieldContainer.classList.add("generator-field-specialty");
     if (field.type === "court") fieldContainer.classList.add("generator-field-court");
     if (field.type === "telephone-area") fieldContainer.classList.add("generator-field-telephone");
     fieldContainer.dataset.generatorField = field.id;

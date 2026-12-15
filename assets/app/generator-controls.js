@@ -120,6 +120,13 @@ export function createGeneratorControlPlaceholder(field, labelId) {
       `${labelId}-${index}`,
     )));
     element = picker;
+  } else if (field.type === "library-class") {
+    const picker = document.createElement("div");
+    picker.className = "generator-institution-picker generator-control-loading";
+    const next = createSelect();
+    if (next.firstElementChild) next.firstElementChild.textContent = "正在载入类目…";
+    picker.append(createInstitutionPickerRow("子类", next, labelId + "-1"));
+    element = picker;
   } else if (field.type === "court") {
     const picker = document.createElement("div");
     picker.className = "generator-court-picker generator-control-loading";
@@ -213,6 +220,10 @@ export async function createGeneratorControl(field, regions, labelId) {
   if (field.type === "plate-authority") return createPlateAuthorityControl(field, labelId);
   if (field.type === "institution" && regions) return createInstitutionControl(field, regions, labelId);
   if (field.type === "specialty") return createSpecialtyControl(field, labelId);
+  if (field.type === "library-class") {
+    const { createLibraryClassControl } = await import("./generator-library-class.js");
+    return createLibraryClassControl(field, labelId, createInstitutionPickerRow, fillSelectOptions);
+  }
   if (field.type === "court") return createCourtControl(field, labelId);
   if (field.type === "telephone-area") {
     const { createFixedTelephoneControl } = await import("./generator-telephone.js");
@@ -825,6 +836,7 @@ function fillSelectOptions(select, options, preferred) {
     select.append(item);
   }
 }
+
 
 /** @param {import("./core/generator-forms.js").GeneratorField} field @param {string} labelId @returns {GeneratorControl} */
 function createDateControl(field, labelId) {
