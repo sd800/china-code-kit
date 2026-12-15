@@ -130,13 +130,15 @@ The repository includes the custom domain file for <code>id.songming.org</code>.
 
 The root [sitemap](sitemap.xml) contains the home page and 235 valid type pages, for 236 canonical URLs in total. [llms.txt](llms.txt) presents the same catalog by business domain for tools that support that convention.
 
+Append an identifier directly after <code>https://id.songming.org/#</code> to recognize it on the home page. For example, open <code>https://id.songming.org/#110000</code> or <code>https://id.songming.org/#京A·12345</code>. If you build a link in code, use <code>encodeURIComponent</code> to encode the value. The browser keeps the fragment out of the HTTP request. The page removes it from the address bar and the current navigation entry before recognition, so refreshing does not replay the lookup. Share the original link only with its intended recipients because it contains the identifier.
+
 ## Privacy model
 
 Input normalization, recognition, interpretation, checksum work, and generation all happen inside the current browser page. Submitted values and results are not:
 
 - uploaded or transmitted;
 - written to cookies, Local Storage, IndexedDB, or application caches;
-- inserted into the URL;
+- added to the URL by the site;
 - retained after a refresh;
 - sent to analytics or an external data service.
 

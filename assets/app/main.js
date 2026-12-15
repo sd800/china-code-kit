@@ -62,7 +62,10 @@ const result = /** @type {HTMLElement | null} */ (document.querySelector("#resul
 const submitButton = /** @type {HTMLButtonElement | null} */ (document.querySelector("#submit-button"));
 const clearButton = /** @type {HTMLButtonElement | null} */ (document.querySelector("#clear-button"));
 const hero = /** @type {HTMLElement | null} */ (document.querySelector(".hero"));
+const robots = document.querySelector('meta[name="robots"]');
+const defaultRobots = robots?.getAttribute("content") ?? "index, follow";
 const isStandaloneGenerator = document.documentElement.hasAttribute("data-generator-page");
+let readerRequest = 0;
 let generatorRenderRequest = 0;
 /** @type {(() => void) | null} */
 let generatorScrollHandler = null;
@@ -130,6 +133,8 @@ form?.addEventListener("submit", async (event) => {
   if (!input || !result || !submitButton) return;
 
   if (!normalizeNumber(input.value)) {
+    readerRequest += 1;
+    finishReaderRequest();
     navigateToHome();
     restoreDefaultResult();
     hideClearButton();
@@ -138,8 +143,10 @@ form?.addEventListener("submit", async (event) => {
     return;
   }
 
+  const request = ++readerRequest;
   submitButton.disabled = true;
   navigateToHome();
+  if (result.hasAttribute("data-nosnippet")) robots?.setAttribute("content", "noindex, nosnippet");
   if (clearButton) {
     clearButton.hidden = false;
     clearButton.disabled = true;
@@ -153,6 +160,7 @@ form?.addEventListener("submit", async (event) => {
       loadInterpreter(),
       getRegions(raw),
     ]);
+    if (request !== readerRequest) return;
     const interpretations = await interpretNumbers(raw, {
       regions,
       getCountry,
@@ -169,15 +177,44 @@ form?.addEventListener("submit", async (event) => {
       getMobileNetwork,
       getMobileHlr,
     });
+    if (request !== readerRequest) return;
     renderInterpretations(interpretations, raw);
     input.setAttribute("aria-invalid", String(interpretations.every((item) => item.tone === "invalid")));
   } catch {
-    renderSystemError();
+    if (request === readerRequest) renderSystemError();
   } finally {
+    if (request === readerRequest) finishReaderRequest();
+  }
+});
+
+function finishReaderRequest() {
+  if (submitButton) {
     submitButton.disabled = false;
-    if (clearButton) clearButton.disabled = false;
     submitButton.textContent = "识别并解读";
   }
+  if (clearButton) clearButton.disabled = false;
+}
+
+function discardLinkedReaderResult() {
+  if (!input || !result?.hasAttribute("data-nosnippet")) return;
+  readerRequest += 1;
+  input.value = "";
+  input.removeAttribute("aria-invalid");
+  finishReaderRequest();
+  hideClearButton();
+  restoreReaderIndexing();
+}
+
+function restoreReaderIndexing() {
+  if (!result?.hasAttribute("data-nosnippet")) return;
+  result.removeAttribute("data-nosnippet");
+  robots?.setAttribute("content", defaultRobots);
+}
+
+globalThis.addEventListener("pagehide", () => {
+  if (!result?.hasAttribute("data-nosnippet")) return;
+  discardLinkedReaderResult();
+  restoreDefaultResult();
 });
 
 input?.addEventListener("input", () => input.removeAttribute("aria-invalid"));
@@ -191,6 +228,7 @@ initializePageRoute();
 document.querySelector("#update-site")?.addEventListener("site-home", (event) => {
   if (isStandaloneGenerator) return;
   event.preventDefault();
+  discardLinkedReaderResult();
   navigateToHome();
   restoreDefaultResult();
   hideClearButton();
@@ -338,6 +376,7 @@ function initializePageRoute() {
 }
 
 function handleHistoryNavigation() {
+  discardLinkedReaderResult();
   const typeId = generatorTypeFromLocation();
   if (typeId) {
     updatePageMetadata(typeId);
@@ -931,6 +970,7 @@ function createHomeInterpretationCard(interpretation, raw, nested = false) {
 
 function restoreDefaultResult() {
   if (!result) return;
+  restoreReaderIndexing();
   generatorRenderRequest += 1;
   hero?.classList.remove("generator-active", "result-active");
   result.onscroll = null;
