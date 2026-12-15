@@ -1,5 +1,5 @@
 {
-  "version": "8316ec9b7377",
+  "version": "1063a7097c78",
   "assets": [
     "./index.html",
     "./index/index.html",
@@ -1026,7 +1026,7 @@
     "./assets/app/web/chunks/chunk-PFPSKGEB.js",
     "./assets/app/web/chunks/chunk-R2NU4RN5.js",
     "./assets/app/web/chunks/data-service-CE5G2HEC.js",
-    "./assets/app/web/chunks/generator-library-class-EYK5IQ3B.js",
+    "./assets/app/web/chunks/generator-library-class-U7QAPEJU.js",
     "./assets/app/web/chunks/generator-telephone-JSZDMQOE.js",
     "./assets/app/web/chunks/interpreter-GMFLTPLP.js",
     "./assets/app/web/chunks/library-classification-DVHIDOMP.js",
@@ -1882,7 +1882,7 @@
     "./assets/app/web/chunks/chunk-PFPSKGEB.js",
     "./assets/app/web/chunks/chunk-R2NU4RN5.js",
     "./assets/app/web/chunks/data-service-CE5G2HEC.js",
-    "./assets/app/web/chunks/generator-library-class-EYK5IQ3B.js",
+    "./assets/app/web/chunks/generator-library-class-U7QAPEJU.js",
     "./assets/app/web/chunks/generator-telephone-JSZDMQOE.js",
     "./assets/app/web/chunks/interpreter-GMFLTPLP.js",
     "./assets/app/web/chunks/library-classification-DVHIDOMP.js",

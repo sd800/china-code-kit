@@ -43,7 +43,7 @@ export async function createLibraryClassControl(field, labelId, createInstitutio
     if (!children?.length) return;
     const select = document.createElement("select");
     fillSelectOptions(select, [
-      { value: "", label: `停在 ${parent}` },
+      { value: "", label: `${parent} 本级` },
       ...children.map(({ code, name }) => ({ value: code, label: code + " - " + name })),
     ], "");
     select.disabled = disabled;
