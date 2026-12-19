@@ -1,26 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["I","文学",""],
-  ["I0","文学理论","I"],
-  ["I1","世界文学","I"],
-  ["I2","中国文学","I"],
-  ["I22","诗歌、韵文","I2"],
-  ["I24","小说","I2"],
-  ["I247","中国当代小说","I24"],
-  ["I247.4","章回小说","I247"],
-  ["I247.5","新体长篇、中篇小说","I247"],
-  ["I247.57","社会、言情小说","I247.5"],
-  ["I247.8","故事、微型小说","I247"],
-  ["I26","散文","I2"],
-  ["I267","中国当代散文","I26"],
-  ["I28","儿童文学","I2"],
-  ["I3","亚洲文学","I"],
-  ["I313","日本文学","I3"],
-  ["I4","非洲文学","I"],
-  ["I5","欧洲文学","I"],
-  ["I561","英国文学","I5"],
-  ["I565","法国文学","I5"],
-  ["I6","大洋洲文学","I"],
-  ["I7","美洲文学","I"],
-  ["I712","美国文学","I7"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "SQnmloflraYJCkkwCeaWh+WtpueQhuiuuglJCkkxCeS4lueVjOaWh+WtpglJCkkyCeS4reWbveaWh+WtpglJCkkyMgnor5fmrYzjgIHpn7XmlocJSTIKSTI0CeWwj+ivtAlJMgpJMjQ3CeS4reWbveW9k+S7o+Wwj+ivtAlJMjQKSTI0Ny40CeeroOWbnuWwj+ivtAlJMjQ3CkkyNDcuNQnmlrDkvZPplb/nr4fjgIHkuK3nr4flsI/or7QJSTI0NwpJMjQ3LjU3CeekvuS8muOAgeiogOaDheWwj+ivtAlJMjQ3LjUKSTI0Ny44CeaVheS6i+OAgeW+ruWei+Wwj+ivtAlJMjQ3CkkyNgnmlaPmlocJSTIKSTI2NwnkuK3lm73lvZPku6PmlaPmlocJSTI2CkkyOAnlhL/nq6XmloflraYJSTIKSTMJ5Lqa5rSy5paH5a2mCUkKSTMxMwnml6XmnKzmloflraYJSTMKSTQJ6Z2e5rSy5paH5a2mCUkKSTUJ5qyn5rSy5paH5a2mCUkKSTU2MQnoi7Hlm73mloflraYJSTUKSTU2NQnms5Xlm73mloflraYJSTUKSTYJ5aSn5rSL5rSy5paH5a2mCUkKSTcJ576O5rSy5paH5a2mCUkKSTcxMgnnvo7lm73mloflraYJSTc=";

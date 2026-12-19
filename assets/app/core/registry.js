@@ -18,6 +18,7 @@ import {
   SCHOOL_IDENTIFIER_CATEGORY_PATTERN,
 } from "./education-codes.js";
 import { HEALTH_ORGANIZATION_FINAL_MAP } from "./health-organization-categories.js";
+import { isOrdinaryMobileHlr, isSpecialMobileNetwork, parseTelephoneService } from "./telephone-services.js";
 
 /** @typedef {import("./types.js").Interpretation} Interpretation */
 /** @typedef {import("./types.js").InterpreterContext} InterpreterContext */
@@ -1419,17 +1420,20 @@ register("network-access-mark", /^(?:NAL)?([0-9A-Z]{6})([0-9A-Z]{15})$/, (match)
     { label: "标志唯一识别码", value: match[2] },
   ],
 }));
-register("telephone-number", /^(?:0086|86)?\d{2,12}$/, async (match, value, context) => {
-  if (!context.getTelephoneArea || !context.getMobileNetwork || !context.getMobileHlr) return null;
+register("telephone-number", /^(?:0086|86)?\d{2,20}$/, async (match, value, context) => {
   const internationalPrefix = value.startsWith("0086") ? "0086" : value.startsWith("86") ? "86" : "";
   const body = internationalPrefix ? value.slice(internationalPrefix.length) : value;
   const international = Boolean(internationalPrefix);
 
-  if ([3, 7, 11].includes(body.length)) {
+  const service = parseTelephoneService(body);
+  if (service) return service;
+
+  if ([3, 7, 11].includes(body.length) && /^1[3-9]/.test(body) && context.getMobileNetwork) {
     const networkCode = body.slice(0, 3);
+    if (isSpecialMobileNetwork(networkCode) || (body.length >= 7 && !isOrdinaryMobileHlr(networkCode, body.slice(3, 7)))) return null;
     const network = await context.getMobileNetwork(networkCode);
     if (network.known) {
-      const hlr = body.length >= 7 ? await context.getMobileHlr(body.slice(0, 7)) : null;
+      const hlr = body.length >= 7 ? await context.getMobileHlr?.(body.slice(0, 7)) : null;
       const standardBody = body.length === 3
         ? networkCode
         : body.length === 7
@@ -2312,12 +2316,14 @@ const GENERIC_TYPE_IDS = BUSINESS_CATEGORIES.flatMap((category) => category.item
  * @param {string} value 已移除标点和空白的比较值
  * @param {InterpreterContext} context
  * @param {string} [typeId] 指定时仅运行该类型，避免触发其他类型的数据载入。
+ * @param {string} [normalized] 保留号码的显式国际字冠，供电话号码识别使用。
  * @returns {Promise<Interpretation[]>}
  */
-export async function interpretGeneralNumbers(value, context, typeId) {
+export async function interpretGeneralNumbers(value, context, typeId, normalized = value) {
   /** @type {Interpretation[]} */
   const results = [];
   for (const id of typeId ? [typeId] : GENERIC_TYPE_IDS) {
+    if (id === "telephone-number" && normalized.startsWith("+") && !normalized.startsWith("+86")) continue;
     const rules = RULES.get(id) ?? [];
     for (const rule of rules) {
       const match = rule.pattern.exec(value);

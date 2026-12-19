@@ -1,8 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["A","马克思主义、列宁主义、毛泽东思想、邓小平理论",""],
-  ["A1","马克思、恩格斯著作","A"],
-  ["A2","列宁著作","A"],
-  ["A4","毛泽东著作","A"],
-  ["A49","邓小平著作","A"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "QQnpqazlhYvmgJ3kuLvkuYnjgIHliJflroHkuLvkuYnjgIHmr5vms73kuJzmgJ3mg7PjgIHpgpPlsI/lubPnkIborroJCkExCemprOWFi+aAneOAgeaBqeagvOaWr+iRl+S9nAlBCkEyCeWIl+WugeiRl+S9nAlBCkE0Ceavm+azveS4nOiRl+S9nAlBCkE0OQnpgpPlsI/lubPokZfkvZwJQQ==";

@@ -1,11 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["S","农业科学",""],
-  ["S1","农业基础科学","S"],
-  ["S2","农业工程","S"],
-  ["S4","植物保护","S"],
-  ["S5","农作物","S"],
-  ["S6","园艺","S"],
-  ["S7","林业","S"],
-  ["S9","水产、渔业","S"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "UwnlhpzkuJrnp5HlraYJClMxCeWGnOS4muWfuuehgOenkeWtpglTClMyCeWGnOS4muW3peeoiwlTClM0CeakjeeJqeS/neaKpAlTClM1CeWGnOS9nOeJqQlTClM2CeWbreiJuglTClM3Ceael+S4mglTClM5CeawtOS6p+OAgea4lOS4mglT";

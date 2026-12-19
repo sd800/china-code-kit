@@ -63,7 +63,7 @@ export async function interpretNumbers(raw, context, typeId) {
       if (!typeId || parsed.catalogId === typeId) results.push(parsed);
     }
   }
-  results.push(...await interpretGeneralNumbers(compact, context, typeId));
+  results.push(...await interpretGeneralNumbers(compact, context, typeId, normalized));
   if (typeId === LIBRARY_CLASSIFICATION_ID || (!typeId && compact.length <= 30 && normalizeLibraryClass(raw))) {
     const { interpretLibraryClassification } = await import("./library-classification.js");
     const classification = await interpretLibraryClassification(raw, typeId === LIBRARY_CLASSIFICATION_ID);
@@ -75,7 +75,7 @@ export async function interpretNumbers(raw, context, typeId) {
   }
   if (provinceAliasCandidate !== compact) {
     const existingTypeIds = new Set(results.map((result) => result.typeId));
-    for (const result of await interpretGeneralNumbers(provinceAliasCandidate, context, typeId)) {
+    for (const result of await interpretGeneralNumbers(provinceAliasCandidate, context, typeId, normalized)) {
       if (!existingTypeIds.has(result.typeId)) results.push(result);
     }
   }

@@ -96,6 +96,7 @@ const baseAssets = [
   "./assets/app/core/cache-mode.js",
   "./assets/app/core/generator-forms.js",
   "./assets/app/core/telephone-numbering.js",
+  "./assets/app/core/telephone-services.js",
   "./assets/app/core/generators.js",
   "./assets/app/core/registry.js",
   "./assets/app/core/regions.js",

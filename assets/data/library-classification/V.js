@@ -1,6 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["V","航空、航天",""],
-  ["V2","航空","V"],
-  ["V4","航天（宇宙航行）","V"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "VgnoiKrnqbrjgIHoiKrlpKkJClYyCeiIquepuglWClY0CeiIquWkqe+8iOWuh+WumeiIquihjO+8iQlW";

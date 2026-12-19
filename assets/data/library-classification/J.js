@@ -1,13 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["J","艺术",""],
-  ["J0","艺术理论","J"],
-  ["J2","绘画","J"],
-  ["J29","书法、篆刻","J2"],
-  ["J3","雕塑","J"],
-  ["J4","摄影艺术","J"],
-  ["J5","工艺美术","J"],
-  ["J6","音乐","J"],
-  ["J7","舞蹈","J"],
-  ["J9","电影、电视艺术","J"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "SgnoibrmnK8JCkowCeiJuuacr+eQhuiuuglKCkoyCee7mOeUuwlKCkoyOQnkuabms5XjgIHnr4bliLsJSjIKSjMJ6ZuV5aGRCUoKSjQJ5pGE5b2x6Im65pyvCUoKSjUJ5bel6Im6576O5pyvCUoKSjYJ6Z+z5LmQCUoKSjcJ6Iie6LmICUoKSjkJ55S15b2x44CB55S16KeG6Im65pyvCUo=";

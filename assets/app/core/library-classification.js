@@ -1,7 +1,9 @@
 import { retryModuleImport } from "../module-retry.js";
 import { LIBRARY_CLASS_DIVISION_BY_GROUP, LIBRARY_CLASS_GROUP_NAMES, LIBRARY_CLASSIFICATION_ID, normalizeLibraryClass } from "./library-classification-groups.js";
 
-const loaders = new Map([
+/** @typedef {() => Promise<{ LIBRARY_CLASS_DATA: string }>} ClassShardLoader */
+/** @type {[string, ClassShardLoader][]} */
+const shardLoaders = [
   ["A", () => import("../../data/library-classification/A.js")],
   ["B", () => import("../../data/library-classification/B.js")],
   ["C", () => import("../../data/library-classification/C.js")],
@@ -24,7 +26,8 @@ const loaders = new Map([
   ["V", () => import("../../data/library-classification/V.js")],
   ["X", () => import("../../data/library-classification/X.js")],
   ["Z", () => import("../../data/library-classification/Z.js")],
-]);
+];
+const loaders = new Map(shardLoaders);
 
 /** @typedef {{ code: string, name: string, parent: string }} ClassRecord */
 /** @typedef {{ classes: Map<string, ClassRecord>, children: Map<string, ClassRecord[]> }} ClassShard */
@@ -39,12 +42,14 @@ export function loadLibraryClassGroup(group) {
   if (existing) return existing;
 
   const pending = retryModuleImport("data/library-classification/" + group + ".js", load)
-    .then(({ LIBRARY_CLASS_ROWS }) => {
+    .then(({ LIBRARY_CLASS_DATA }) => {
+      const data = new TextDecoder().decode(Uint8Array.from(atob(LIBRARY_CLASS_DATA), character => character.charCodeAt(0)));
       /** @type {ClassShard["classes"]} */
       const classes = new Map();
       /** @type {ClassShard["children"]} */
       const children = new Map();
-      for (const [code, name, parent] of LIBRARY_CLASS_ROWS) {
+      for (const row of data.split("\n")) {
+        const [code, name, parent = ""] = row.split("\t");
         const record = { code, name, parent };
         classes.set(code, record);
         if (!parent) continue;

@@ -1,12 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["G","文化、科学、教育、体育",""],
-  ["G0","文化理论","G"],
-  ["G2","信息与知识传播","G"],
-  ["G25","图书馆学、图书馆事业","G2"],
-  ["G250","图书馆学","G25"],
-  ["G250.76","电子图书馆、数字图书馆","G250"],
-  ["G3","科学、科学研究","G"],
-  ["G4","教育","G"],
-  ["G8","体育","G"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "RwnmlofljJbjgIHnp5HlrabjgIHmlZnogrLjgIHkvZPogrIJCkcwCeaWh+WMlueQhuiuuglHCkcyCeS/oeaBr+S4juefpeivhuS8oOaSrQlHCkcyNQnlm77kuabppoblrabjgIHlm77kuabppobkuovkuJoJRzIKRzI1MAnlm77kuabppoblraYJRzI1CkcyNTAuNzYJ55S15a2Q5Zu+5Lmm6aaG44CB5pWw5a2X5Zu+5Lmm6aaGCUcyNTAKRzMJ56eR5a2m44CB56eR5a2m56CU56m2CUcKRzQJ5pWZ6IKyCUcKRzgJ5L2T6IKyCUc=";

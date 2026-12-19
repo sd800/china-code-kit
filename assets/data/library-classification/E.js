@@ -1,8 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["E","军事",""],
-  ["E0","军事理论","E"],
-  ["E1","世界军事","E"],
-  ["E2","中国军事","E"],
-  ["E9","军事技术","E"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "RQnlhpvkuosJCkUwCeWGm+S6i+eQhuiuuglFCkUxCeS4lueVjOWGm+S6iwlFCkUyCeS4reWbveWGm+S6iwlFCkU5CeWGm+S6i+aKgOacrwlF";

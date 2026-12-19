@@ -1,12 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["Q","生物科学",""],
-  ["Q1","普通生物学","Q"],
-  ["Q2","细胞生物学","Q"],
-  ["Q3","遗传学","Q"],
-  ["Q5","生物化学","Q"],
-  ["Q7","分子生物学","Q"],
-  ["Q93","微生物学","Q"],
-  ["Q94","植物学","Q"],
-  ["Q95","动物学","Q"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "UQnnlJ/niannp5HlraYJClExCeaZrumAmueUn+eJqeWtpglRClEyCee7huiDnueUn+eJqeWtpglRClEzCemBl+S8oOWtpglRClE1CeeUn+eJqeWMluWtpglRClE3CeWIhuWtkOeUn+eJqeWtpglRClE5Mwnlvq7nlJ/nianlraYJUQpROTQJ5qSN54mp5a2mCVEKUTk1CeWKqOeJqeWtpglR";

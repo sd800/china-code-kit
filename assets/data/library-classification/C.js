@@ -1,9 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["C","社会科学总论",""],
-  ["C8","统计学","C"],
-  ["C91","社会学","C"],
-  ["C92","人口学","C"],
-  ["C93","管理学","C"],
-  ["C96","人才学","C"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "QwnnpL7kvJrnp5HlrabmgLvorroJCkM4Cee7n+iuoeWtpglDCkM5MQnnpL7kvJrlraYJQwpDOTIJ5Lq65Y+j5a2mCUMKQzkzCeeuoeeQhuWtpglDCkM5NgnkurrmiY3lraYJQw==";

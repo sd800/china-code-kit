@@ -1,10 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["P","天文学、地球科学",""],
-  ["P1","天文学","P"],
-  ["P2","测绘学","P"],
-  ["P4","大气科学（气象学）","P"],
-  ["P5","地质学","P"],
-  ["P7","海洋学","P"],
-  ["P9","自然地理学","P"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "UAnlpKnmloflrabjgIHlnLDnkIPnp5HlraYJClAxCeWkqeaWh+WtpglQClAyCea1i+e7mOWtpglQClA0CeWkp+awlOenkeWtpu+8iOawlOixoeWtpu+8iQlQClA1CeWcsOi0qOWtpglQClA3Cea1t+a0i+WtpglQClA5CeiHqueEtuWcsOeQhuWtpglQ";

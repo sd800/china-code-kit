@@ -1,7 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["X","环境科学、安全科学",""],
-  ["X1","环境科学基础理论","X"],
-  ["X5","环境污染及其防治","X"],
-  ["X9","安全科学","X"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "WAnnjq/looPnp5HlrabjgIHlronlhajnp5HlraYJClgxCeeOr+Wig+enkeWtpuWfuuehgOeQhuiuuglYClg1CeeOr+Wig+axoeafk+WPiuWFtumYsuayuwlYClg5CeWuieWFqOenkeWtpglY";

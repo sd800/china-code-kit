@@ -1,11 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["O","数理科学和化学",""],
-  ["O1","数学","O"],
-  ["O17","数学分析","O1"],
-  ["O22","运筹学","O"],
-  ["O3","力学","O"],
-  ["O4","物理学","O"],
-  ["O6","化学","O"],
-  ["O7","晶体学","O"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "TwnmlbDnkIbnp5HlrablkozljJblraYJCk8xCeaVsOWtpglPCk8xNwnmlbDlrabliIbmnpAJTzEKTzIyCei/kOetueWtpglPCk8zCeWKm+WtpglPCk80CeeJqeeQhuWtpglPCk82CeWMluWtpglPCk83CeaZtuS9k+WtpglP";

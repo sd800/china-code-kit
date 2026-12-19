@@ -6,6 +6,10 @@ import { LIBRARY_CLASS_DIVISIONS, LIBRARY_CLASS_GROUPS, normalizeLibraryClass } 
 import { PUBLICATION_CLASS_GROUPS, CN_CLASS_OPTIONS_BY_GROUP, CN_REGION_PROVINCES, CN_REGION_OPTIONS_BY_PROVINCE, LEGACY_BOOK_CLASS_OPTIONS, cnSequenceRange } from "./publication-codes.js";
 import { getFixedTelephonePlan } from "./telephone-numbering.js";
 import {
+  chargeBlockCarrier, CHARGE_GROUPS, formatChargeTelephone, formatIotTelephone, formatProtectedTelephone, formatSatelliteTelephone,
+  IOT_GENERATOR_PREFIXES, isOrdinaryMobileHlr, isSpecialMobileNetwork, PUBLIC_SHORT_NUMBERS, SATELLITE_GENERATOR_PREFIXES,
+} from "./telephone-services.js";
+import {
   COURT_CASE_TYPE_GROUP_OPTIONS,
   COURT_CASE_TYPE_OPTIONS_BY_GROUP,
 } from "./court-case-types.js";
@@ -1115,8 +1119,19 @@ configure("travel-agency-branch", travelFilingFields, (values) => `L-${values.re
 configure("travel-agency-outlet", travelFilingFields, (values) => `L-${values.region}${values.business ? `-${values.business}` : ""}${values.parentSerial}-${values.cityCode}${randomSerial(3)}`);
 
 // 工业和信息化
+const CHARGE_BLOCKS_BY_GROUP = Object.fromEntries(CHARGE_GROUPS.map(([group]) => [
+  group,
+  Array.from({ length: 100 }, (_, index) => {
+    const code = group + String(index).padStart(2, "0");
+    return { value: code, label: `${code.slice(3)} - ${chargeBlockCarrier(code)}` };
+  }),
+]));
+
 configure("telephone-number", [
-  radio("telephoneType", "电话号码类别", "fixed", [["fixed", "固定电话号码"], ["mobile", "移动电话号码"]]),
+  radio("telephoneType", "电话号码类别", "fixed", [
+    ["fixed", "固定电话号码"], ["mobile", "移动电话号码"], ["charge", "400 / 800 业务号码"],
+    ["short", "服务短号码"], ["satellite", "卫星移动通信号码"], ["iot", "物联网号码"], ["protected", "700 号码保护服务"],
+  ]),
   select("telephoneZone", "大区中心局", "beijing", [
     ["beijing", "北京中心局（3 字头）"],
     ["shanghai", "上海市"],
@@ -1148,7 +1163,50 @@ configure("telephone-number", [
   select("carrierGroup", "运营商类别", "china-mobile", [["china-mobile", "中国移动"], ["china-unicom", "中国联通"], ["china-telecom", "中国电信"], ["other", "其他运营商"]], { when: { field: "telephoneType", values: ["mobile"] } }),
   { id: "networkCode", label: "公众移动通信网网号", defaultValue: "138", type: "mobile-network", optionsFrom: "carrierGroup", optionDefaultKey: "china-mobile", when: { field: "telephoneType", values: ["mobile"] } },
   { id: "hlr", label: "HLR识别号（号码原始规划地区）", defaultValue: "0013", type: "mobile-hlr", optionsFrom: "networkCode", optionDefaultKey: "138", when: { field: "telephoneType", values: ["mobile"] } },
+  select("chargeGroup", "业务号段", "4000", CHARGE_GROUPS.map(([code, carrier]) => [code, `${code} - ${carrier || "分段分配"}`]), {
+    when: { field: "telephoneType", values: ["charge"] },
+  }),
+  {
+    id: "chargeBlock", label: "数据库标识码", defaultValue: "400000", type: "select",
+    options: CHARGE_BLOCKS_BY_GROUP["4000"], optionsBy: CHARGE_BLOCKS_BY_GROUP, optionsFrom: "chargeGroup",
+    when: { field: "telephoneType", values: ["charge"] },
+  },
+  select("shortNumber", "公开服务号码", "12345", [...PUBLIC_SHORT_NUMBERS].map(([code, name]) => [code, `${code} - ${name}`]), {
+    when: { field: "telephoneType", values: ["short"] },
+  }),
+  select("satellitePrefix", "卫星移动通信网号段", "17400", SATELLITE_GENERATOR_PREFIXES.map(([code, name]) => [code, `${code} - ${name}`]), {
+    when: { field: "telephoneType", values: ["satellite"] },
+  }),
+  select("iotPrefix", "物联网网号段", "1400", IOT_GENERATOR_PREFIXES.map(([code, name]) => [code, `${code} - ${name}`]), {
+    when: { field: "telephoneType", values: ["iot"] },
+  }),
+  text("protectedService", "业务台号码", "70000000000", {
+    inputMode: "numeric", maxLength: 11, pattern: "700[0-9]{8}", hint: "填写 700 开头的 11 位业务台号码。",
+    when: { field: "telephoneType", values: ["protected"] },
+  }),
 ], (values) => {
+  if (values.telephoneType === "charge") {
+    if (!CHARGE_BLOCKS_BY_GROUP[values.chargeGroup]?.some(({ value }) => value === values.chargeBlock)) throw new Error("请选择该业务号段下的数据库标识码");
+    return formatChargeTelephone(values.chargeBlock + randomSerial(4));
+  }
+  if (values.telephoneType === "short") {
+    if (!PUBLIC_SHORT_NUMBERS.has(values.shortNumber)) throw new Error("请选择已收录的公开服务号码");
+    return values.shortNumber;
+  }
+  if (values.telephoneType === "satellite") {
+    if (!SATELLITE_GENERATOR_PREFIXES.some(([code]) => code === values.satellitePrefix)) throw new Error("请选择卫星移动通信网号段");
+    const standard = formatSatelliteTelephone(values.satellitePrefix + randomSerial(11 - values.satellitePrefix.length));
+    return `${standard}\n+86 ${standard}`;
+  }
+  if (values.telephoneType === "iot") {
+    if (!IOT_GENERATOR_PREFIXES.some(([code]) => code === values.iotPrefix)) throw new Error("请选择物联网网号段");
+    const length = values.iotPrefix.length === 4 ? 13 : 11;
+    return formatIotTelephone(values.iotPrefix + randomSerial(length - values.iotPrefix.length));
+  }
+  if (values.telephoneType === "protected") {
+    if (!/^700\d{8}$/.test(values.protectedService)) throw new Error("请填写 700 开头的 11 位业务台号码");
+    return formatProtectedTelephone(values.protectedService + randomSerial(4));
+  }
   if (values.telephoneType === "fixed") {
     const plan = getFixedTelephonePlan(values.areaCode);
     if (!plan) throw new Error("未收录该区号的固定电话编号规则");
@@ -1158,11 +1216,14 @@ configure("telephone-number", [
     const split = length === 8 ? 4 : 3;
     return `${values.areaCode}-${subscriber}\n+86 ${values.areaCode.slice(1)} ${subscriber.slice(0, split)} ${subscriber.slice(split)}`;
   }
+  if (isSpecialMobileNetwork(values.networkCode) || !isOrdinaryMobileHlr(values.networkCode, values.hlr)) {
+    throw new Error("请选择普通移动电话号码的网号和 HLR 识别号");
+  }
   const subscriber = randomSerial(4);
   return `${values.networkCode} ${values.hlr} ${subscriber}\n+86 ${values.networkCode} ${values.hlr} ${subscriber}`;
 }, (values) => {
   const plan = getFixedTelephonePlan(values.areaCode);
-  return values.telephoneType !== "fixed" || !plan?.retired || Boolean(plan.subscriberLength);
+  return values.telephoneType !== "short" && (values.telephoneType !== "fixed" || !plan?.retired || Boolean(plan.subscriberLength));
 });
 configure("radio-model-approval", [
   yearField(2023, "applicationYear", "申请年份"),

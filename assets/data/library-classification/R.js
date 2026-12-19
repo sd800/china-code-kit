@@ -1,14 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["R","医药、卫生",""],
-  ["R1","预防医学、卫生学","R"],
-  ["R2","中国医学","R"],
-  ["R3","基础医学","R"],
-  ["R4","临床医学","R"],
-  ["R5","内科学","R"],
-  ["R6","外科学","R"],
-  ["R71","妇产科学","R"],
-  ["R72","儿科学","R"],
-  ["R73","肿瘤学","R"],
-  ["R9","药学","R"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "UgnljLvoja/jgIHljavnlJ8JClIxCemihOmYsuWMu+WtpuOAgeWNq+eUn+WtpglSClIyCeS4reWbveWMu+WtpglSClIzCeWfuuehgOWMu+WtpglSClI0CeS4tOW6iuWMu+WtpglSClI1CeWGheenkeWtpglSClI2CeWkluenkeWtpglSClI3MQnlpofkuqfnp5HlraYJUgpSNzIJ5YS/56eR5a2mCVIKUjczCeiCv+eYpOWtpglSClI5CeiNr+WtpglS";

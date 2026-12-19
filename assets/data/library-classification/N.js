@@ -1,6 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["N","自然科学总论",""],
-  ["N0","自然科学理论与方法论","N"],
-  ["N4","自然科学教育与普及","N"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "Tgnoh6rnhLbnp5HlrabmgLvorroJCk4wCeiHqueEtuenkeWtpueQhuiuuuS4juaWueazleiuuglOCk40CeiHqueEtuenkeWtpuaVmeiCsuS4juaZruWPiglO";

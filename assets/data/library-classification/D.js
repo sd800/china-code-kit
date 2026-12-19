@@ -1,10 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["D","政治、法律",""],
-  ["D0","政治学、政治理论","D"],
-  ["D2","中国共产党","D"],
-  ["D6","中国政治","D"],
-  ["D8","外交、国际关系","D"],
-  ["D9","法律","D"],
-  ["DF","法律","D"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "RAnmlL/msrvjgIHms5XlvosJCkQwCeaUv+ayu+WtpuOAgeaUv+ayu+eQhuiuuglECkQyCeS4reWbveWFseS6p+WFmglECkQ2CeS4reWbveaUv+ayuwlECkQ4CeWkluS6pOOAgeWbvemZheWFs+ezuwlECkQ5CeazleW+iwlECkRGCeazleW+iwlE";

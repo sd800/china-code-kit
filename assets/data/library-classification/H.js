@@ -1,11 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["H","语言、文字",""],
-  ["H0","语言学","H"],
-  ["H1","汉语","H"],
-  ["H2","中国少数民族语言","H"],
-  ["H3","常用外国语","H"],
-  ["H31","英语","H3"],
-  ["H319","英语教学","H31"],
-  ["H319.4","读物","H319"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "SAnor63oqIDjgIHmloflrZcJCkgwCeivreiogOWtpglICkgxCeaxieivrQlICkgyCeS4reWbveWwkeaVsOawkeaXj+ivreiogAlICkgzCeW4uOeUqOWkluWbveivrQlICkgzMQnoi7Hor60JSDMKSDMxOQnoi7Hor63mlZnlraYJSDMxCkgzMTkuNAnor7vniakJSDMxOQ==";

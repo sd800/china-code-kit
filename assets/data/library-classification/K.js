@@ -1,10 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["K","历史、地理",""],
-  ["K0","史学理论","K"],
-  ["K1","世界史","K"],
-  ["K2","中国史","K"],
-  ["K81","传记","K"],
-  ["K85","文物考古","K"],
-  ["K9","地理","K"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "Swnljoblj7LjgIHlnLDnkIYJCkswCeWPsuWtpueQhuiuuglLCksxCeS4lueVjOWPsglLCksyCeS4reWbveWPsglLCks4MQnkvKDorrAJSwpLODUJ5paH54mp6ICD5Y+kCUsKSzkJ5Zyw55CGCUs=";

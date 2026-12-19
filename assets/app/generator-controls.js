@@ -34,6 +34,7 @@ import {
 } from "./lazy-data-service.js";
 import { PROVINCE_CODES } from "./core/provinces.js";
 import { libraryClassLevelLabel } from "./core/library-classification-groups.js";
+import { isOrdinaryMobileHlr } from "./core/telephone-services.js";
 /** @typedef {import("./core/types.js").EducationInstitutionResult} EducationInstitutionResult */
 
 /**
@@ -639,7 +640,10 @@ async function createMobileHlrControl(field, labelId) {
     city.disabled = externallyDisabled || loading || manual || city.hidden;
     hlr.disabled = externallyDisabled || loading || manual || hlr.options.length === 0;
     manualInput.disabled = externallyDisabled || !manual;
-    lookup.disabled = externallyDisabled || !manual || manualInput.value.length !== 4;
+    const ordinaryHlr = isOrdinaryMobileHlr(activeNetwork, manualInput.value);
+    manualInput.setCustomValidity(activeNetwork === "134" && manualInput.value.startsWith("9")
+      ? "1349 属于卫星移动通信号段。" : "");
+    lookup.disabled = externallyDisabled || !manual || !ordinaryHlr;
   };
   const loadCities = async (/** @type {string} */ networkCode, preferredProvince = "", preferredCity = "", preferredHlr = "") => {
     const currentRequest = ++request;
@@ -714,7 +718,8 @@ async function createMobileHlrControl(field, labelId) {
     updateOptions: (values) => {
       const networkCode = values[field.optionsFrom ?? ""] ?? "";
       activeNetwork = networkCode;
-      if (!manualToggle.checked) void retryControlLoad(picker, () => loadNetwork(networkCode));
+      if (manualToggle.checked) applyState();
+      else void retryControlLoad(picker, () => loadNetwork(networkCode));
     },
   };
 }

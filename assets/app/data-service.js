@@ -1,6 +1,7 @@
 import { retryModuleImport } from "./module-retry.js";
 import { createRegionIndex } from "./core/regions.js";
 import { PROVINCE_CODES } from "./core/provinces.js";
+import { isOrdinaryMobileHlr, isSpecialMobileNetwork } from "./core/telephone-services.js";
 /** @typedef {import("./core/types.js").CountryResult} CountryResult */
 /** @typedef {import("./core/types.js").CountryAlpha2Result} CountryAlpha2Result */
 /** @typedef {import("./core/types.js").EducationInstitutionResult} EducationInstitutionResult */
@@ -813,7 +814,7 @@ export async function getMobileNetwork(code) {
 export async function getMobileNetworkOptions(group) {
   const networks = await loadTelephoneMobileNetworks();
   return [...networks.values()]
-    .filter((network) => network.group === group)
+    .filter((network) => network.group === group && !isSpecialMobileNetwork(network.code))
     .map((network) => ({ value: network.code, label: `${network.code} - ${network.carrier}` }));
 }
 
@@ -887,6 +888,7 @@ export async function getMobileHlrOptions(networkCode, province = "", city = "")
     for (const [suffix, packed] of Object.entries(shards[position] ?? {})) {
       if (Math.floor(packed / 256) !== cityId) continue;
       const value = `${digit}${suffix}`;
+      if (!isOrdinaryMobileHlr(networkCode, value)) continue;
       options.push({ value, label: `${value} - ${region}` });
     }
   }

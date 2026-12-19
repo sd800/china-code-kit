@@ -1,9 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["B","哲学、宗教",""],
-  ["B0","哲学理论","B"],
-  ["B2","中国哲学","B"],
-  ["B5","欧洲哲学","B"],
-  ["B84","心理学","B"],
-  ["B9","宗教","B"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "Qgnlk7LlrabjgIHlrpfmlZkJCkIwCeWTsuWtpueQhuiuuglCCkIyCeS4reWbveWTsuWtpglCCkI1Ceasp+a0suWTsuWtpglCCkI4NAnlv4PnkIblraYJQgpCOQnlrpfmlZkJQg==";

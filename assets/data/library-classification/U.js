@@ -1,8 +1,2 @@
-// 中图法第五版项目选录。每行依次为类号、类名、已收录的直接上位类。
-export const LIBRARY_CLASS_ROWS = [
-  ["U","交通运输",""],
-  ["U1","综合运输","U"],
-  ["U2","铁路运输","U"],
-  ["U4","公路运输","U"],
-  ["U6","水路运输","U"],
-];
+// 由 compile-library-classification.mjs 生成的类目数据分片。
+export const LIBRARY_CLASS_DATA = "VQnkuqTpgJrov5DovpMJClUxCee7vOWQiOi/kOi+kwlVClUyCemTgei3r+i/kOi+kwlVClU0CeWFrOi3r+i/kOi+kwlVClU2CeawtOi3r+i/kOi+kwlV";
